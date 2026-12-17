@@ -1,0 +1,55 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+pydantic-settings==2.8.1
+sqlalchemy==2.0.39
+
+# LangChain ecosystem
+langchain>=0.3.25,<0.4
+langchain-core>=0.3.60,<0.4
+langchain-community>=0.3.20,<0.4
+langchain-text-splitters>=0.3.7,<0.4
+langchain-chroma>=0.2.4,<0.3
+chromadb>=1.0.0,<2.0.0
+langchain-openai>=0.3.11,<0.4
+
+# Stateful orchestration and persistence
+langgraph==0.3.18
+langgraph-checkpoint-sqlite==2.0.6
+
+python-dotenv==1.0.1
+
+langchain-ollama>=0.3.3,<0.4
+rank-bm25==0.2.2
+
+# Optional Hugging Face chat model provider (same LangChain ecosystem)
+langchain-huggingface>=0.1.2,<0.4
+sentence-transformers==6.3.0
+
+# HTTP client for GitHub/GitLab API adapters and webhook tests
+httpx==0.28.1
+python-multipart>=0.0.9
+
+# Phase 08 document ingestion (pure Python)
+pypdf>=4.0,<6
+python-docx>=1.1,<2
+
+# Schema migrations (SQLite now, PostgreSQL later)
+alembic>=1.13,<2
+
+# Test tooling
+pytest==8.3.5
+
+# In-process dependency graph algorithms; persistence uses Python stdlib sqlite3
+networkx==3.4.2
+
+# Phase 09: Model Context Protocol remote client and LangChain tool bridge
+mcp>=1.9,<2.0
+
+# AI observability (Langfuse SDK v4; compatible with the pinned LangChain 0.3 line)
+langfuse>=4.0,<5.0
+truststore>=0.10,<1
+
+
+# Quality evaluation
+deepeval==2.9.3
+sentry-sdk>=2,<3

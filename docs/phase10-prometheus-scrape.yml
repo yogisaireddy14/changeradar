@@ -1,0 +1,5 @@
+scrape_configs:
+  - job_name: changeradar
+    metrics_path: /api/v1/operations/prometheus
+    static_configs:
+      - targets: ["127.0.0.1:8000"]

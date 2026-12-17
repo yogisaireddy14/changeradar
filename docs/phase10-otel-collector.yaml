@@ -1,0 +1,42 @@
+# Example OpenTelemetry Collector configuration.
+# Replace the endpoint and application ID with your ChangeRadar deployment.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 256
+  resource:
+    attributes:
+      - key: changeradar.application_id
+        value: YOUR_CHANGERADAR_APPLICATION_ID
+        action: upsert
+
+exporters:
+  otlphttp/changeradar_metrics:
+    # ChangeRadar accepts OTLP/HTTP JSON in this implementation.
+    # Configure an exporter that supports JSON encoding for the target endpoint.
+    endpoint: http://127.0.0.1:8000/api/v1/operations/otlp
+    encoding: json
+    headers:
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [resource, batch]
+      exporters: [otlphttp/changeradar_metrics]
+    logs:
+      receivers: [otlp]
+      processors: [resource, batch]
+      exporters: [otlphttp/changeradar_metrics]
+    traces:
+      receivers: [otlp]
+      processors: [resource, batch]
+      exporters: [otlphttp/changeradar_metrics]

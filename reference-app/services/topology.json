@@ -1,0 +1,12 @@
+{
+  "label": "multi-process reference system",
+  "note": "Each service runs as its own OS process on its own port. No Docker, Java or external services.",
+  "services": {
+    "gateway-service":      {"language": "python", "port": 8200, "path": "services/gateway",      "depends_on": ["order-service", "catalog-service"]},
+    "catalog-service":      {"language": "python", "port": 8201, "path": "services/catalog",      "depends_on": []},
+    "inventory-service":    {"language": "python", "port": 8202, "path": "services/inventory",    "depends_on": []},
+    "order-service":        {"language": "python", "port": 8203, "path": "services/order",        "depends_on": ["catalog-service", "inventory-service", "payment-service", "notification-service"]},
+    "payment-service":      {"language": "javascript", "port": 8204, "path": "services/payment",  "depends_on": []},
+    "notification-service": {"language": "javascript", "port": 8205, "path": "services/notification", "depends_on": []}
+  }
+}
