@@ -13,7 +13,7 @@ def make_db():
     return sessionmaker(bind=engine)()
 
 
-def test_seed_is_idempotent():
+def test_seed_is_idempotent(benchmark_dataset):
     db=make_db()
     first=seed_dataset(db); second=seed_dataset(db)
     assert first["inserted"] == 72
@@ -23,7 +23,7 @@ def test_seed_is_idempotent():
     db.close()
 
 
-def test_test_split_evaluation_persists_run():
+def test_test_split_evaluation_persists_run(benchmark_dataset):
     db=make_db(); seed_dataset(db)
     result=evaluate_dataset(db,"test")
     assert result["sample_count"] == 16

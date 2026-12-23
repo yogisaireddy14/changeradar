@@ -58,7 +58,7 @@ def test_runtime_topology_verifies_static_edges_and_adds_runtime_only_calls(tmp_
     dependency_graph.close_graph_store()
 
 
-def test_upload_pdf_and_docx_and_compare_strategies(tmp_path, monkeypatch):
+def test_upload_pdf_and_docx_and_compare_strategies(tmp_path, monkeypatch, knowledge_upload_documents):
     import subprocess, sys
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
@@ -83,7 +83,7 @@ def test_upload_pdf_and_docx_and_compare_strategies(tmp_path, monkeypatch):
     api.dependency_overrides[get_db] = lambda: (yield db)
     client = TestClient(api)
     for name in ("postmortem-currency-rollout.pdf", "adr-007-inventory-reads-orders.docx", "inc-202-oversell.md"):
-        r = client.post("/api/v1/knowledge/documents/upload", files={"file": (name, (DOCS / name).read_bytes())},
+        r = client.post("/api/v1/knowledge/documents/upload", files={"file": (name, (knowledge_upload_documents / name).read_bytes())},
                         data={"document_id": Path(name).stem, "source_type": "incident"})
         assert r.status_code == 200, r.text
         assert r.json()["metadata"]["file_type"] in {"pdf", "docx", "md"} and r.json()["chunks"] >= 1
