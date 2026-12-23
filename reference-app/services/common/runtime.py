@@ -33,10 +33,15 @@ def _now_ns() -> int:
 
 def export_span(service: str, name: str, kind: int, trace_id: str, span_id: str, parent: str | None,
                 start: int, end: int, attrs: dict, error: bool) -> None:
-    url = os.getenv("CHANGERADAR_OTLP_URL")
+    collector_base = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT", "").rstrip("/")
+    url = os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") or (collector_base + "/v1/traces" if collector_base else os.getenv("CHANGERADAR_OTLP_URL"))
     if not url:
         return
     resource = [{"key": "service.name", "value": {"stringValue": service}}]
+    for key, value in (("service.namespace", os.getenv("TELEMETRY_NAMESPACE")),
+                       ("deployment.environment.name", os.getenv("DEPLOYMENT_ENVIRONMENT"))):
+        if value:
+            resource.append({"key": key, "value": {"stringValue": value}})
     app_id = os.getenv("CHANGERADAR_APPLICATION_ID")
     if app_id:
         resource.append({"key": "changeradar.application_id", "value": {"stringValue": app_id}})
@@ -50,7 +55,7 @@ def export_span(service: str, name: str, kind: int, trace_id: str, span_id: str,
     def send():
         try:
             headers = {"Content-Type": "application/json"}
-            if os.getenv("CHANGERADAR_TOKEN"):
+            if not collector_base and not os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") and os.getenv("CHANGERADAR_TOKEN"):
                 headers["Authorization"] = "Bearer " + os.environ["CHANGERADAR_TOKEN"]
             req = urllib.request.Request(url, data=body, headers=headers, method="POST")
             urllib.request.urlopen(req, timeout=3).read()

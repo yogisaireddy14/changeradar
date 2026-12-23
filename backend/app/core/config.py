@@ -153,12 +153,25 @@ class Settings(BaseSettings):
     incident_auto_detect_minutes: int = 5   # 0 = only when someone presses Detect
     incident_detect_window_minutes: int = 15
     observability_http_timeout_seconds: float = 10.0
+    # Grafana Cloud read credentials stay in the backend environment.
+    prometheus_url: str = ""
+    prometheus_user: str = ""
+    loki_url: str = ""
+    loki_user: str = ""
+    tempo_url: str = ""
+    tempo_user: str = ""
+    grafana_cloud_read_token: str = ""
+    grafana_sync_seconds: int = 60  # 0 disables background pulls
 
     # Phase 11: self-healing (corrective branches are created only in local clones under LOCAL_GIT_ROOTS)
     self_healing_branch_prefix: str = "changeradar/fix"
     self_healing_test_timeout_seconds: int = 180
 
-    model_config = SettingsConfigDict(env_file=str(Path(__file__).resolve().parents[2] / ".env"), extra="ignore")
+    model_config = SettingsConfigDict(env_file=(
+        str(Path(__file__).resolve().parents[2] / ".env"),
+        str(Path(__file__).resolve().parents[2] / ".env.grafana"),
+        str(Path(__file__).resolve().parents[2] / ".env.grafana.local"),
+    ), extra="ignore")
 
 
 settings = Settings()

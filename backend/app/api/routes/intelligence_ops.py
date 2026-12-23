@@ -231,7 +231,7 @@ def cicd(application_id: str, request: Request, db: Session = Depends(get_db)):
 
 # =========================================================================== observability
 class SourceIn(BaseModel):
-    kind: str = Field(pattern="^(otlp|scrape|prometheus|mcp)$")
+    kind: str = Field(pattern="^(otlp|scrape|prometheus|mcp|grafana_cloud)$")
     name: str = Field(min_length=2, max_length=160)
     config: dict = Field(default_factory=dict)
     slo_availability: float = Field(default=99.5, ge=50, le=100)
@@ -294,6 +294,15 @@ def list_sources(application_id: str, db: Session = Depends(get_db)):
 @router.post("/observability/applications/{application_id}/sources", status_code=201, tags=["observability"])
 def add_source(application_id: str, payload: SourceIn, db: Session = Depends(get_db)):
     _app_or_404(db, application_id)
+    if payload.kind == "grafana_cloud":
+        from app.services.grafana_cloud import validate_config
+        try:
+            validate_config(payload.config)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if db.scalar(select(ObservabilitySource).where(ObservabilitySource.application_id == application_id,
+                                                       ObservabilitySource.kind == "grafana_cloud")):
+            raise HTTPException(409, "This application already has a Grafana Cloud source.")
     if payload.kind == "scrape" and not payload.config.get("targets"):
         raise HTTPException(422, "A scrape source needs config.targets: [{service, url}].")
     if payload.kind == "prometheus" and not payload.config.get("url"):
@@ -308,6 +317,15 @@ def update_source(source_id: str, payload: SourceIn, db: Session = Depends(get_d
     row = db.get(ObservabilitySource, source_id)
     if row is None:
         raise HTTPException(404, "Source not found.")
+    if payload.kind == "grafana_cloud":
+        from app.services.grafana_cloud import validate_config
+        try:
+            validate_config(payload.config)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if db.scalar(select(ObservabilitySource).where(ObservabilitySource.application_id == row.application_id,
+                ObservabilitySource.kind == "grafana_cloud", ObservabilitySource.id != row.id)):
+            raise HTTPException(409, "This application already has a Grafana Cloud source.")
     for k, v in payload.model_dump().items():
         setattr(row, k, v)
     db.commit()

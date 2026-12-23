@@ -11,9 +11,13 @@ const ADMIN_KEY = process.env.SCENARIO_ADMIN_KEY || "local-dev-only-change-me";
 const faults = {};
 
 function exportSpan(service, name, traceId, spanId, parentId, start, end, attrs, error) {
-  const url = process.env.CHANGERADAR_OTLP_URL;
+  const collectorBase = (process.env.OTEL_EXPORTER_OTLP_ENDPOINT || "").replace(/\/$/, "");
+  const url = process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT || (collectorBase ? `${collectorBase}/v1/traces` : process.env.CHANGERADAR_OTLP_URL);
   if (!url) return;
   const resource = [{ key: "service.name", value: { stringValue: service } }];
+  for (const [key, value] of [["service.namespace", process.env.TELEMETRY_NAMESPACE], ["deployment.environment.name", process.env.DEPLOYMENT_ENVIRONMENT]]) {
+    if (value) resource.push({ key, value: { stringValue: value } });
+  }
   if (process.env.CHANGERADAR_APPLICATION_ID) {
     resource.push({ key: "changeradar.application_id", value: { stringValue: process.env.CHANGERADAR_APPLICATION_ID } });
   }
@@ -26,7 +30,7 @@ function exportSpan(service, name, traceId, spanId, parentId, start, end, attrs,
   const body = JSON.stringify({ resourceSpans: [{ resource: { attributes: resource }, scopeSpans: [{ spans: [span] }] }] });
   try {
     const headers = { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) };
-    if (process.env.CHANGERADAR_TOKEN) headers.Authorization = `Bearer ${process.env.CHANGERADAR_TOKEN}`;
+    if (!collectorBase && !process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT && process.env.CHANGERADAR_TOKEN) headers.Authorization = `Bearer ${process.env.CHANGERADAR_TOKEN}`;
     const req = http.request(url, { method: "POST", headers, timeout: 3000 });
     req.on("error", () => {});
     req.end(body);

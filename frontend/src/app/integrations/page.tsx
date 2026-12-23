@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { API, api, del, errorText, post } from "@/lib/api";
@@ -54,22 +55,22 @@ function SourceControl() {
 function Observability() {
   const { appId, can } = useApp();
   const [rows, setRows] = useState<Source[]>([]), [error, setError] = useState(""), [msg, setMsg] = useState(""), [kind, setKind] = useState("otlp");
-  const [f, setF] = useState({ name: "", targets: "order-service=http://127.0.0.1:8203/metrics", url: "", slo_availability: 99.5, slo_latency_ms: 500 });
+  const [f, setF] = useState({ name: "", targets: "order-service=http://127.0.0.1:8203/metrics", url: "", namespace: "", environment: "local", slo_availability: 99.5, slo_latency_ms: 500 });
   const [collector, setCollector] = useState("");
   const load = useCallback(() => { if (appId) api<Source[]>(`/observability/applications/${appId}/sources`).then(setRows).catch((e) => setError(errorText(e))); }, [appId]);
   useEffect(() => { load(); if (appId) api<Record<string, string>>(`/operations/cicd?application_id=${appId}`).then((s) => setCollector(s.otel_collector)).catch(() => undefined); }, [load, appId]);
   const add = async () => {
-    const config = kind === "scrape" ? { targets: f.targets.split(/[\n,]/).map((t) => t.trim()).filter(Boolean).map((t) => { const [service, url] = t.split("="); return { service, url }; }) } : kind === "prometheus" ? { url: f.url } : {};
+    const config = kind === "grafana_cloud" ? { namespace: f.namespace, environment: f.environment } : kind === "scrape" ? { targets: f.targets.split(/[\n,]/).map((t) => t.trim()).filter(Boolean).map((t) => { const [service, url] = t.split("="); return { service, url }; }) } : kind === "prometheus" ? { url: f.url } : {};
     try { await post(`/observability/applications/${appId}/sources`, { kind, name: f.name || kind, config, slo_availability: Number(f.slo_availability), slo_latency_ms: Number(f.slo_latency_ms) }); setMsg("Source added"); load(); } catch (e) { setError(errorText(e)); }
   };
   const refresh = async (id: string) => { try { const r = await post<{ stored?: number; error?: string; message?: string }>(`/observability/sources/${id}/refresh`); setMsg(r.error ?? r.message ?? `Stored ${r.stored ?? 0} samples`); load(); } catch (e) { setError(errorText(e)); } };
   return (
     <div className="grid g3" style={{ alignItems: "start" }}>
       <div className="span2 stack" style={{ gap: 16 }}>
-        <Card title="Telemetry sources for this application" pad={false}>{rows.length === 0 ? <Empty title="No source configured">OTLP push works without configuration — add a source to set SLOs or pull Prometheus metrics.</Empty> :
-          <table className="table"><thead><tr><th>Name</th><th>Kind</th><th>SLO</th><th>Status</th><th /></tr></thead><tbody>{rows.map((s) => <tr key={s.id}><td className="strong">{s.name}</td><td><Badge tone="neutral">{s.kind}</Badge></td><td className="small">{s.slo_availability}% · p95 {s.slo_latency_ms} ms</td><td><Badge>{s.last_status}</Badge>{s.last_error && <div className="tiny tone-bad">{s.last_error}</div>}</td>
+        <Card title="Telemetry sources for this application" pad={false}>{rows.length === 0 ? <Empty title="No source configured">Add Grafana Cloud to read metrics, logs and traces, or connect an OTLP or Prometheus source.</Empty> :
+          <table className="table"><thead><tr><th>Name</th><th>Kind</th><th>SLO</th><th>Status</th><th /></tr></thead><tbody>{rows.map((s) => <tr key={s.id}><td className="strong">{s.name}{s.kind === "grafana_cloud" && <div className="tiny muted">Namespace: {String(s.config.namespace ?? "")} · Environment: {String(s.config.environment ?? "")}</div>}</td><td><Badge tone="neutral">{s.kind}</Badge></td><td className="small">{s.slo_availability}% · p95 {s.slo_latency_ms} ms</td><td><Badge>{s.last_status}</Badge>{s.last_error && <div className="tiny tone-bad">{s.last_error}</div>}</td>
             <td><div className="row">{s.kind !== "otlp" && can("write") && <button className="btn sm" onClick={() => refresh(s.id)}>Pull now</button>}{can("write") && <button className="btn ghost sm" onClick={async () => { await del(`/observability/sources/${s.id}`); load(); }}>Remove</button>}</div></td></tr>)}</tbody></table>}
-          <div className="card-body"><ErrorBox error={error} />{msg && <div className="note">{msg}</div>}</div></Card>
+          <div className="card-body"><ErrorBox error={error} />{msg && <div className="note">{msg}</div>}{rows.length > 0 && <Link className="btn sm" href="/observability">View telemetry</Link>}</div></Card>
         <Card title="Send OpenTelemetry data (free, vendor-neutral)" sub="Run the OpenTelemetry Collector next to your application with this config, or point your SDK's OTLP/HTTP exporter at the endpoint. Use an ingestion token from Settings → API tokens.">
           <div className="small">OTLP/HTTP endpoint: <code>{API}/operations/otlp</code> (traces, metrics, logs)</div>
           <pre className="code" style={{ marginTop: 10 }}>{collector || "Loading…"}</pre>
@@ -77,13 +78,18 @@ function Observability() {
       </div>
       {can("write") && <Card title="Add a source">
         <div className="form">
-          <label className="field">Kind<select className="select" value={kind} onChange={(e) => setKind(e.target.value)}><option value="otlp">OpenTelemetry (push)</option><option value="scrape">Prometheus /metrics endpoints (pull)</option><option value="prometheus">Prometheus server (PromQL)</option><option value="mcp">MCP metrics tool</option></select></label>
+          <label className="field">Kind<select className="select" value={kind} onChange={(e) => setKind(e.target.value)}><option value="grafana_cloud">Grafana Cloud (metrics, logs, traces)</option><option value="otlp">OpenTelemetry (push)</option><option value="scrape">Prometheus /metrics endpoints (pull)</option><option value="prometheus">Prometheus server (PromQL)</option><option value="mcp">MCP metrics tool</option></select></label>
+          {kind === "grafana_cloud" && <>
+            <label className="field">Service namespace<input className="input" value={f.namespace} onChange={(e) => setF({ ...f, namespace: e.target.value })} placeholder="Exact service.namespace from your collector" /></label>
+            <label className="field">Environment<input className="input" value={f.environment} onChange={(e) => setF({ ...f, environment: e.target.value })} /></label>
+            <div className="tiny muted">Namespace and environment must exactly match the application&apos;s telemetry attributes. Configure read credentials in the backend environment. Pull now imports evidence; background pulls run every minute by default.</div>
+          </>}
           <label className="field">Name<input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
           {kind === "scrape" && <label className="field">Targets — service=url, one per line<textarea className="textarea" value={f.targets} onChange={(e) => setF({ ...f, targets: e.target.value })} /></label>}
           {kind === "prometheus" && <label className="field">Prometheus URL<input className="input" value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://prometheus.internal:9090" /></label>}
           {kind === "mcp" && <div className="tiny muted">Uses the tool bound to <b>observability.query_metrics</b> on the Tools (MCP) tab.</div>}
           <div className="grid g2" style={{ gap: 10 }}><label className="field">Availability SLO %<input className="input" type="number" step="0.1" value={f.slo_availability} onChange={(e) => setF({ ...f, slo_availability: Number(e.target.value) })} /></label><label className="field">p95 latency SLO ms<input className="input" type="number" value={f.slo_latency_ms} onChange={(e) => setF({ ...f, slo_latency_ms: Number(e.target.value) })} /></label></div>
-          <button className="btn primary" onClick={add}>Add source</button>
+          <button className="btn primary" disabled={kind === "grafana_cloud" && (!f.namespace.trim() || !f.environment.trim())} onClick={add}>Add source</button>
         </div></Card>}
     </div>
   );
