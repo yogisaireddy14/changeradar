@@ -3,7 +3,7 @@
 Generated from the code by `backend/scripts/generate_api_entity_matrix.py`. Do not edit by hand;
 `tests/test_phase1_documentation.py` fails when this file is out of date.
 
-## HTTP API (156 operations)
+## HTTP API (159 operations)
 
 | Phase | Method | Path | Tag |
 |---|---|---|---|
@@ -40,6 +40,7 @@ Generated from the code by `backend/scripts/generate_api_entity_matrix.py`. Do n
 | 4 | GET | `/api/v1/quality/datasets` | quality |
 | 4 | POST | `/api/v1/quality/evaluate` | quality |
 | 4 | GET | `/api/v1/quality/missed-impact` | quality |
+| 4 | GET | `/api/v1/quality/readiness` | quality |
 | 4 | GET | `/api/v1/quality/runs` | quality |
 | 4 | POST | `/api/v1/quality/seed` | quality |
 | 5 | GET | `/api/v1/discovery/applications/{application_id}/components` | application discovery and digital twin |
@@ -59,6 +60,7 @@ Generated from the code by `backend/scripts/generate_api_entity_matrix.py`. Do n
 | 8 | POST | `/api/v1/knowledge/documents` | engineering-knowledge |
 | 8 | POST | `/api/v1/knowledge/documents/upload` | engineering-knowledge |
 | 8 | DELETE | `/api/v1/knowledge/documents/{document_id}` | engineering-knowledge |
+| 8 | GET | `/api/v1/knowledge/documents/{document_id}` | engineering-knowledge |
 | 8 | POST | `/api/v1/knowledge/evaluate` | engineering-knowledge |
 | 8 | POST | `/api/v1/knowledge/evaluate/compare` | engineering-knowledge |
 | 8 | GET | `/api/v1/knowledge/evaluations` | engineering-knowledge |
@@ -161,6 +163,7 @@ Generated from the code by `backend/scripts/generate_api_entity_matrix.py`. Do n
 | 12 | GET | `/api/v1/auth/users` | authentication and administration |
 | 12 | POST | `/api/v1/auth/users` | authentication and administration |
 | 12 | PATCH | `/api/v1/auth/users/{user_id}` | authentication and administration |
+| 12 | GET | `/api/v1/developer-tools/safety` | developer tools |
 | 12 | POST | `/api/v1/enterprise/connectors/sync` | enterprise connectors |
 | 12 | POST | `/api/v1/enterprise/connectors/test` | enterprise connectors |
 

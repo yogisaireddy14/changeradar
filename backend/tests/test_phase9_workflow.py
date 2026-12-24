@@ -140,7 +140,7 @@ def test_process_crash_mid_run_resumes_in_new_process(ri, tmp_path):
                     pass
         else:
             pytest.fail("worker did not checkpoint five specialists in time")
-        proc.send_signal(signal.SIGKILL)
+        proc.kill()  # abrupt termination on both Unix and Windows
         proc.wait(timeout=10)
     finally:
         if proc.poll() is None:

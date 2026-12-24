@@ -21,7 +21,7 @@ app.include_router(router,prefix="/api/v1")
 app.dependency_overrides[get_db]=override_db
 client=TestClient(app)
 
-def test_seed_summary_and_evaluation_api():
+def test_seed_summary_and_evaluation_api(benchmark_dataset):
     seeded=client.post("/api/v1/benchmarks/seed")
     assert seeded.status_code == 200
     assert seeded.json()["total"] == 72

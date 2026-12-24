@@ -60,11 +60,29 @@ async def lifespan(app: FastAPI):
                 except Exception:
                     logging.getLogger("changeradar.incidents").exception("incident detection failed")
         detector = asyncio.create_task(_detect_loop())
+    grafana_worker = None
+    if settings.grafana_sync_seconds > 0:
+        import asyncio
+        from app.services.grafana_cloud import sync_all
+
+        async def _grafana_loop():
+            while True:
+                try:
+                    await asyncio.to_thread(sync_all)
+                except Exception:
+                    # Credentials and response bodies must never enter background logs.
+                    import logging
+                    logging.getLogger("changeradar.grafana").warning("Grafana Cloud sync failed; check source status.")
+                await asyncio.sleep(max(15, settings.grafana_sync_seconds))
+
+        grafana_worker = asyncio.create_task(_grafana_loop())
     try:
         yield
     finally:
         if detector:
             detector.cancel()
+        if grafana_worker:
+            grafana_worker.cancel()
         close_graph_store()
 
 
