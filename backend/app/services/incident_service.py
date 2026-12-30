@@ -54,7 +54,9 @@ def detect(db: Session, application_id: str, window_minutes: int = 15) -> dict:
     start = now - timedelta(minutes=window_minutes)
     base_start = start - timedelta(minutes=window_minutes * 4)
     spans = db.scalars(select(TelemetrySignal).where(TelemetrySignal.application_id == application_id, TelemetrySignal.signal_type == "trace",
-                                                     TelemetrySignal.observed_at >= base_start).limit(50000)).all()
+                                                     TelemetrySignal.observed_at >= base_start,
+                                                     TelemetrySignal.observed_at <= now)
+                              .order_by(TelemetrySignal.observed_at)).all()
     recent, base = defaultdict(list), defaultdict(list)
     downstream = defaultdict(list)
     for s in spans:

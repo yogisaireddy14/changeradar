@@ -22,6 +22,7 @@ PHASE_BY_PREFIX = [
     ("/api/v1/mcp", "9"), ("/api/v1/operations", "10"), ("/api/v1/ai-runs", "9"), ("/api/v1/tasks", "11"),
     ("/api/v1/assistant", "10"), ("/api/v1/observability", "10"), ("/api/v1/incidents", "11"), ("/api/v1/lessons", "11"), ("/api/v1/quality", "4"),
     ("/api/v1/overview", "2"), ("/api/v1/auth", "12"), ("/api/v1/audit", "12"), ("/api/v1/admin", "12"), ("/api/v1/enterprise", "12"),
+    ("/api/v1/developer-tools", "12"),
 ]
 PHASE_BY_TABLE = {
     "organizations": "2", "applications": "2", "change_records": "2", "integration_connections": "3", "integration_events": "3",

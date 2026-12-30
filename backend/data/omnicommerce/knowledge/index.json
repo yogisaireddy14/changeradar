@@ -1,0 +1,3353 @@
+[
+ {
+  "id": "arch-system-overview",
+  "category": "architecture",
+  "title": "OmniCommerce system architecture overview",
+  "file": "architecture/arch-system-overview.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-catalog",
+  "category": "architecture",
+  "title": "Catalog domain architecture",
+  "file": "architecture/arch-domain-catalog.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-commerce",
+  "category": "architecture",
+  "title": "Commerce domain architecture",
+  "file": "architecture/arch-domain-commerce.md",
+  "services": [
+   "cart-service",
+   "order-service",
+   "payment-service",
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-discovery",
+  "category": "architecture",
+  "title": "Discovery domain architecture",
+  "file": "architecture/arch-domain-discovery.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-edge",
+  "category": "architecture",
+  "title": "Edge domain architecture",
+  "file": "architecture/arch-domain-edge.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-engagement",
+  "category": "architecture",
+  "title": "Engagement domain architecture",
+  "file": "architecture/arch-domain-engagement.md",
+  "services": [
+   "loyalty-service",
+   "notification-service",
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-fulfillment",
+  "category": "architecture",
+  "title": "Fulfillment domain architecture",
+  "file": "architecture/arch-domain-fulfillment.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-identity",
+  "category": "architecture",
+  "title": "Identity domain architecture",
+  "file": "architecture/arch-domain-identity.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-intelligence",
+  "category": "architecture",
+  "title": "Intelligence domain architecture",
+  "file": "architecture/arch-domain-intelligence.md",
+  "services": [
+   "analytics-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "recommendation-service",
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-operations",
+  "category": "architecture",
+  "title": "Operations domain architecture",
+  "file": "architecture/arch-domain-operations.md",
+  "services": [
+   "audit-service",
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-domain-supply",
+  "category": "architecture",
+  "title": "Supply domain architecture",
+  "file": "architecture/arch-domain-supply.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-service-dependencies",
+  "category": "architecture",
+  "title": "Service dependency map",
+  "file": "architecture/arch-service-dependencies.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-component-diagram",
+  "category": "architecture",
+  "title": "Component diagram",
+  "file": "architecture/arch-component-diagram.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-001",
+  "category": "architecture",
+  "title": "ADR-001: Database per service",
+  "file": "architecture/adr-001.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-002",
+  "category": "architecture",
+  "title": "ADR-002: Polyglot services behind one API gateway",
+  "file": "architecture/adr-002.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-003",
+  "category": "architecture",
+  "title": "ADR-003: Versioned integration events",
+  "file": "architecture/adr-003.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-004",
+  "category": "architecture",
+  "title": "ADR-004: Transactional outbox for notifications and events",
+  "file": "architecture/adr-004.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-005",
+  "category": "architecture",
+  "title": "ADR-005: Redis for ephemeral data only",
+  "file": "architecture/adr-005.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-006",
+  "category": "architecture",
+  "title": "ADR-006: Expand/contract database migrations",
+  "file": "architecture/adr-006.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "adr-007",
+  "category": "architecture",
+  "title": "ADR-007: Providers deploy before consumers",
+  "file": "architecture/adr-007.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-blast-radius-guide",
+  "category": "architecture",
+  "title": "Blast-radius guide for shared providers",
+  "file": "architecture/arch-blast-radius-guide.md",
+  "services": [
+   "audit-service",
+   "product-service",
+   "user-service",
+   "order-service",
+   "inventory-service",
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "arch-decision-records",
+  "category": "architecture",
+  "title": "Architecture decision records (Word)",
+  "file": "architecture/arch-decision-records.docx",
+  "services": [],
+  "source_type": "architecture"
+ },
+ {
+  "id": "code-analytics",
+  "category": "source-code",
+  "title": "analytics-service source code guide",
+  "file": "source-code/code-analytics.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-api-gateway",
+  "category": "source-code",
+  "title": "api-gateway source code guide",
+  "file": "source-code/code-api-gateway.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-audit",
+  "category": "source-code",
+  "title": "audit-service source code guide",
+  "file": "source-code/code-audit.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-cart",
+  "category": "source-code",
+  "title": "cart-service source code guide",
+  "file": "source-code/code-cart.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-customer-support",
+  "category": "source-code",
+  "title": "customer-support-service source code guide",
+  "file": "source-code/code-customer-support.md",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-demand-forecast",
+  "category": "source-code",
+  "title": "demand-forecast-service source code guide",
+  "file": "source-code/code-demand-forecast.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-fraud-detection",
+  "category": "source-code",
+  "title": "fraud-detection-service source code guide",
+  "file": "source-code/code-fraud-detection.md",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-inventory",
+  "category": "source-code",
+  "title": "inventory-service source code guide",
+  "file": "source-code/code-inventory.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-loyalty",
+  "category": "source-code",
+  "title": "loyalty-service source code guide",
+  "file": "source-code/code-loyalty.md",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-notification",
+  "category": "source-code",
+  "title": "notification-service source code guide",
+  "file": "source-code/code-notification.md",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-order",
+  "category": "source-code",
+  "title": "order-service source code guide",
+  "file": "source-code/code-order.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-payment",
+  "category": "source-code",
+  "title": "payment-service source code guide",
+  "file": "source-code/code-payment.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-pricing",
+  "category": "source-code",
+  "title": "pricing-service source code guide",
+  "file": "source-code/code-pricing.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-product",
+  "category": "source-code",
+  "title": "product-service source code guide",
+  "file": "source-code/code-product.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-recommendation",
+  "category": "source-code",
+  "title": "recommendation-service source code guide",
+  "file": "source-code/code-recommendation.md",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-review-analysis",
+  "category": "source-code",
+  "title": "review-analysis-service source code guide",
+  "file": "source-code/code-review-analysis.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-review",
+  "category": "source-code",
+  "title": "review-service source code guide",
+  "file": "source-code/code-review.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-search",
+  "category": "source-code",
+  "title": "search-service source code guide",
+  "file": "source-code/code-search.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-shipping",
+  "category": "source-code",
+  "title": "shipping-service source code guide",
+  "file": "source-code/code-shipping.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-user",
+  "category": "source-code",
+  "title": "user-service source code guide",
+  "file": "source-code/code-user.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "code"
+ },
+ {
+  "id": "code-conventions",
+  "category": "source-code",
+  "title": "Cross-language coding conventions",
+  "file": "source-code/code-conventions.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-analytics",
+  "category": "api",
+  "title": "analytics-service OpenAPI specification",
+  "file": "api/openapi-analytics.yaml",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-analytics",
+  "category": "api",
+  "title": "analytics-service API reference",
+  "file": "api/api-analytics.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-api-gateway",
+  "category": "api",
+  "title": "api-gateway OpenAPI specification",
+  "file": "api/openapi-api-gateway.yaml",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-api-gateway",
+  "category": "api",
+  "title": "api-gateway API reference",
+  "file": "api/api-api-gateway.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-audit",
+  "category": "api",
+  "title": "audit-service OpenAPI specification",
+  "file": "api/openapi-audit.yaml",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-audit",
+  "category": "api",
+  "title": "audit-service API reference",
+  "file": "api/api-audit.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-cart",
+  "category": "api",
+  "title": "cart-service OpenAPI specification",
+  "file": "api/openapi-cart.yaml",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-cart",
+  "category": "api",
+  "title": "cart-service API reference",
+  "file": "api/api-cart.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-customer-support",
+  "category": "api",
+  "title": "customer-support-service OpenAPI specification",
+  "file": "api/openapi-customer-support.yaml",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-customer-support",
+  "category": "api",
+  "title": "customer-support-service API reference",
+  "file": "api/api-customer-support.md",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-demand-forecast",
+  "category": "api",
+  "title": "demand-forecast-service OpenAPI specification",
+  "file": "api/openapi-demand-forecast.yaml",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-demand-forecast",
+  "category": "api",
+  "title": "demand-forecast-service API reference",
+  "file": "api/api-demand-forecast.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-fraud-detection",
+  "category": "api",
+  "title": "fraud-detection-service OpenAPI specification",
+  "file": "api/openapi-fraud-detection.yaml",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-fraud-detection",
+  "category": "api",
+  "title": "fraud-detection-service API reference",
+  "file": "api/api-fraud-detection.md",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-inventory",
+  "category": "api",
+  "title": "inventory-service OpenAPI specification",
+  "file": "api/openapi-inventory.yaml",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-inventory",
+  "category": "api",
+  "title": "inventory-service API reference",
+  "file": "api/api-inventory.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-loyalty",
+  "category": "api",
+  "title": "loyalty-service OpenAPI specification",
+  "file": "api/openapi-loyalty.yaml",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-loyalty",
+  "category": "api",
+  "title": "loyalty-service API reference",
+  "file": "api/api-loyalty.md",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-notification",
+  "category": "api",
+  "title": "notification-service OpenAPI specification",
+  "file": "api/openapi-notification.yaml",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-notification",
+  "category": "api",
+  "title": "notification-service API reference",
+  "file": "api/api-notification.md",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-order",
+  "category": "api",
+  "title": "order-service OpenAPI specification",
+  "file": "api/openapi-order.yaml",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-order",
+  "category": "api",
+  "title": "order-service API reference",
+  "file": "api/api-order.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-payment",
+  "category": "api",
+  "title": "payment-service OpenAPI specification",
+  "file": "api/openapi-payment.yaml",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-payment",
+  "category": "api",
+  "title": "payment-service API reference",
+  "file": "api/api-payment.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-pricing",
+  "category": "api",
+  "title": "pricing-service OpenAPI specification",
+  "file": "api/openapi-pricing.yaml",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-pricing",
+  "category": "api",
+  "title": "pricing-service API reference",
+  "file": "api/api-pricing.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-product",
+  "category": "api",
+  "title": "product-service OpenAPI specification",
+  "file": "api/openapi-product.yaml",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-product",
+  "category": "api",
+  "title": "product-service API reference",
+  "file": "api/api-product.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-recommendation",
+  "category": "api",
+  "title": "recommendation-service OpenAPI specification",
+  "file": "api/openapi-recommendation.yaml",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-recommendation",
+  "category": "api",
+  "title": "recommendation-service API reference",
+  "file": "api/api-recommendation.md",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-review-analysis",
+  "category": "api",
+  "title": "review-analysis-service OpenAPI specification",
+  "file": "api/openapi-review-analysis.yaml",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-review-analysis",
+  "category": "api",
+  "title": "review-analysis-service API reference",
+  "file": "api/api-review-analysis.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-review",
+  "category": "api",
+  "title": "review-service OpenAPI specification",
+  "file": "api/openapi-review.yaml",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-review",
+  "category": "api",
+  "title": "review-service API reference",
+  "file": "api/api-review.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-search",
+  "category": "api",
+  "title": "search-service OpenAPI specification",
+  "file": "api/openapi-search.yaml",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-search",
+  "category": "api",
+  "title": "search-service API reference",
+  "file": "api/api-search.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-shipping",
+  "category": "api",
+  "title": "shipping-service OpenAPI specification",
+  "file": "api/openapi-shipping.yaml",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-shipping",
+  "category": "api",
+  "title": "shipping-service API reference",
+  "file": "api/api-shipping.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "openapi-user",
+  "category": "api",
+  "title": "user-service OpenAPI specification",
+  "file": "api/openapi-user.yaml",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-user",
+  "category": "api",
+  "title": "user-service API reference",
+  "file": "api/api-user.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-authentication",
+  "category": "api",
+  "title": "API authentication and identity propagation",
+  "file": "api/api-authentication.md",
+  "services": [
+   "user-service",
+   "api-gateway",
+   "order-service",
+   "cart-service",
+   "loyalty-service",
+   "notification-service",
+   "customer-support-service",
+   "fraud-detection-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "api-catalog",
+  "category": "api",
+  "title": "API catalog",
+  "file": "api/api-catalog.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "inc-2401",
+  "category": "incidents",
+  "title": "INC-2401: cart-service changed the response of GET /api/v1/cart/{id} and order-service could not parse it",
+  "file": "incidents/inc-2401.md",
+  "services": [
+   "api-gateway",
+   "cart-service",
+   "order-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2402",
+  "category": "incidents",
+  "title": "INC-2402: Slow audit-service responses exhausted order-service worker threads",
+  "file": "incidents/inc-2402.md",
+  "services": [
+   "audit-service",
+   "order-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2403",
+  "category": "incidents",
+  "title": "INC-2403: ProductUpdated consumers dropped events after a schema change",
+  "file": "incidents/inc-2403.md",
+  "services": [
+   "cart-service",
+   "inventory-service",
+   "product-service",
+   "recommendation-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2404",
+  "category": "incidents",
+  "title": "INC-2404: A shipping-service migration locked `shipments` during peak traffic",
+  "file": "incidents/inc-2404.md",
+  "services": [
+   "analytics-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2405",
+  "category": "incidents",
+  "title": "INC-2405: Duplicate payment created by retries in payment-service",
+  "file": "incidents/inc-2405.md",
+  "services": [
+   "analytics-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2406",
+  "category": "incidents",
+  "title": "INC-2406: Cache stampede on pricing-service after a Redis flush",
+  "file": "incidents/inc-2406.md",
+  "services": [
+   "order-service",
+   "pricing-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2407",
+  "category": "incidents",
+  "title": "INC-2407: analytics-service started with the wrong CLICKHOUSE_URL in staging",
+  "file": "incidents/inc-2407.md",
+  "services": [
+   "analytics-service",
+   "demand-forecast-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2408",
+  "category": "incidents",
+  "title": "INC-2408: Authorization failures in api-gateway after an identity token change",
+  "file": "incidents/inc-2408.md",
+  "services": [
+   "api-gateway",
+   "user-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2409",
+  "category": "incidents",
+  "title": "INC-2409: Search results missing after an index mapping change",
+  "file": "incidents/inc-2409.md",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2410",
+  "category": "incidents",
+  "title": "INC-2410: Analytics dashboards showed orders in the wrong hour",
+  "file": "incidents/inc-2410.md",
+  "services": [
+   "analytics-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2411",
+  "category": "incidents",
+  "title": "INC-2411: review-service changed the response of GET /api/v1/review/{id} and api-gateway could not parse it",
+  "file": "incidents/inc-2411.md",
+  "services": [
+   "api-gateway",
+   "review-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2412",
+  "category": "incidents",
+  "title": "INC-2412: Slow demand-forecast-service responses exhausted inventory-service worker threads",
+  "file": "incidents/inc-2412.md",
+  "services": [
+   "demand-forecast-service",
+   "inventory-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2413",
+  "category": "incidents",
+  "title": "INC-2413: OrderCreated consumers dropped events after a schema change",
+  "file": "incidents/inc-2413.md",
+  "services": [
+   "fraud-detection-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2414",
+  "category": "incidents",
+  "title": "INC-2414: A payment-service migration locked `payments` during peak traffic",
+  "file": "incidents/inc-2414.md",
+  "services": [
+   "order-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2415",
+  "category": "incidents",
+  "title": "INC-2415: Duplicate order created by retries in review-analysis-service",
+  "file": "incidents/inc-2415.md",
+  "services": [
+   "recommendation-service",
+   "review-analysis-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2416",
+  "category": "incidents",
+  "title": "INC-2416: Cache stampede on pricing-service after a Redis flush",
+  "file": "incidents/inc-2416.md",
+  "services": [
+   "cart-service",
+   "pricing-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2417",
+  "category": "incidents",
+  "title": "INC-2417: pricing-service started with the wrong DATABASE_URL in staging",
+  "file": "incidents/inc-2417.md",
+  "services": [
+   "cart-service",
+   "pricing-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2418",
+  "category": "incidents",
+  "title": "INC-2418: Authorization failures in notification-service after an identity token change",
+  "file": "incidents/inc-2418.md",
+  "services": [
+   "api-gateway",
+   "notification-service",
+   "user-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2419",
+  "category": "incidents",
+  "title": "INC-2419: Search results missing after an index mapping change",
+  "file": "incidents/inc-2419.md",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2420",
+  "category": "incidents",
+  "title": "INC-2420: Analytics dashboards showed orders in the wrong hour",
+  "file": "incidents/inc-2420.md",
+  "services": [
+   "analytics-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2421",
+  "category": "incidents",
+  "title": "INC-2421: demand-forecast-service changed the response of GET /api/v1/demand-forecast/{id} and inventory-service could not parse it",
+  "file": "incidents/inc-2421.md",
+  "services": [
+   "api-gateway",
+   "demand-forecast-service",
+   "inventory-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2422",
+  "category": "incidents",
+  "title": "INC-2422: Slow pricing-service responses exhausted order-service worker threads",
+  "file": "incidents/inc-2422.md",
+  "services": [
+   "order-service",
+   "pricing-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2423",
+  "category": "incidents",
+  "title": "INC-2423: ShipmentCreated consumers dropped events after a schema change",
+  "file": "incidents/inc-2423.md",
+  "services": [
+   "analytics-service",
+   "notification-service",
+   "order-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2424",
+  "category": "incidents",
+  "title": "INC-2424: A product-service migration locked `products` during peak traffic",
+  "file": "incidents/inc-2424.md",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2425",
+  "category": "incidents",
+  "title": "INC-2425: Duplicate order created by retries in audit-service",
+  "file": "incidents/inc-2425.md",
+  "services": [
+   "audit-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2426",
+  "category": "incidents",
+  "title": "INC-2426: Cache stampede on cart-service after a Redis flush",
+  "file": "incidents/inc-2426.md",
+  "services": [
+   "api-gateway",
+   "cart-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2427",
+  "category": "incidents",
+  "title": "INC-2427: payment-service started with the wrong DATABASE_URL in staging",
+  "file": "incidents/inc-2427.md",
+  "services": [
+   "order-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2428",
+  "category": "incidents",
+  "title": "INC-2428: Authorization failures in customer-support-service after an identity token change",
+  "file": "incidents/inc-2428.md",
+  "services": [
+   "api-gateway",
+   "customer-support-service",
+   "user-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2429",
+  "category": "incidents",
+  "title": "INC-2429: Search results missing after an index mapping change",
+  "file": "incidents/inc-2429.md",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2430",
+  "category": "incidents",
+  "title": "INC-2430: Analytics dashboards showed orders in the wrong hour",
+  "file": "incidents/inc-2430.md",
+  "services": [
+   "customer-support-service",
+   "order-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2431",
+  "category": "incidents",
+  "title": "INC-2431: cart-service changed the response of GET /api/v1/cart/{id} and api-gateway could not parse it",
+  "file": "incidents/inc-2431.md",
+  "services": [
+   "api-gateway",
+   "cart-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2432",
+  "category": "incidents",
+  "title": "INC-2432: Slow cart-service responses exhausted order-service worker threads",
+  "file": "incidents/inc-2432.md",
+  "services": [
+   "cart-service",
+   "order-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2433",
+  "category": "incidents",
+  "title": "INC-2433: ShipmentCreated consumers dropped events after a schema change",
+  "file": "incidents/inc-2433.md",
+  "services": [
+   "analytics-service",
+   "notification-service",
+   "order-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2434",
+  "category": "incidents",
+  "title": "INC-2434: A product-service migration locked `products` during peak traffic",
+  "file": "incidents/inc-2434.md",
+  "services": [
+   "demand-forecast-service",
+   "product-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2435",
+  "category": "incidents",
+  "title": "INC-2435: Duplicate reservation created by retries in inventory-service",
+  "file": "incidents/inc-2435.md",
+  "services": [
+   "analytics-service",
+   "inventory-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2436",
+  "category": "incidents",
+  "title": "INC-2436: Cache stampede on cart-service after a Redis flush",
+  "file": "incidents/inc-2436.md",
+  "services": [
+   "api-gateway",
+   "cart-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2437",
+  "category": "incidents",
+  "title": "INC-2437: product-service started with the wrong DATABASE_URL in staging",
+  "file": "incidents/inc-2437.md",
+  "services": [
+   "demand-forecast-service",
+   "product-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2438",
+  "category": "incidents",
+  "title": "INC-2438: Authorization failures in order-service after an identity token change",
+  "file": "incidents/inc-2438.md",
+  "services": [
+   "api-gateway",
+   "order-service",
+   "user-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2439",
+  "category": "incidents",
+  "title": "INC-2439: Search results missing after an index mapping change",
+  "file": "incidents/inc-2439.md",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "inc-2440",
+  "category": "incidents",
+  "title": "INC-2440: Analytics dashboards showed orders in the wrong hour",
+  "file": "incidents/inc-2440.md",
+  "services": [
+   "fraud-detection-service",
+   "order-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2401",
+  "category": "incidents",
+  "title": "Postmortem INC-2401",
+  "file": "incidents/postmortem-inc-2401.pdf",
+  "services": [
+   "api-gateway",
+   "cart-service",
+   "order-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2405",
+  "category": "incidents",
+  "title": "Postmortem INC-2405",
+  "file": "incidents/postmortem-inc-2405.pdf",
+  "services": [
+   "analytics-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2409",
+  "category": "incidents",
+  "title": "Postmortem INC-2409",
+  "file": "incidents/postmortem-inc-2409.pdf",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2413",
+  "category": "incidents",
+  "title": "Postmortem INC-2413",
+  "file": "incidents/postmortem-inc-2413.pdf",
+  "services": [
+   "fraud-detection-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2417",
+  "category": "incidents",
+  "title": "Postmortem INC-2417: pricing-service started with the wrong DATABASE_URL in staging",
+  "file": "incidents/postmortem-inc-2417.md",
+  "services": [
+   "cart-service",
+   "pricing-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2421",
+  "category": "incidents",
+  "title": "Postmortem INC-2421: demand-forecast-service changed the response of GET /api/v1/demand-forecast/{id} and inventory-service could not parse it",
+  "file": "incidents/postmortem-inc-2421.md",
+  "services": [
+   "api-gateway",
+   "demand-forecast-service",
+   "inventory-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2425",
+  "category": "incidents",
+  "title": "Postmortem INC-2425: Duplicate order created by retries in audit-service",
+  "file": "incidents/postmortem-inc-2425.md",
+  "services": [
+   "audit-service",
+   "payment-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2429",
+  "category": "incidents",
+  "title": "Postmortem INC-2429: Search results missing after an index mapping change",
+  "file": "incidents/postmortem-inc-2429.md",
+  "services": [
+   "product-service",
+   "search-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2433",
+  "category": "incidents",
+  "title": "Postmortem INC-2433: ShipmentCreated consumers dropped events after a schema change",
+  "file": "incidents/postmortem-inc-2433.md",
+  "services": [
+   "analytics-service",
+   "notification-service",
+   "order-service",
+   "shipping-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "postmortem-inc-2437",
+  "category": "incidents",
+  "title": "Postmortem INC-2437: product-service started with the wrong DATABASE_URL in staging",
+  "file": "incidents/postmortem-inc-2437.md",
+  "services": [
+   "demand-forecast-service",
+   "product-service"
+  ],
+  "source_type": "incident"
+ },
+ {
+  "id": "pr-1001",
+  "category": "pull-requests",
+  "title": "PR #1001: cart: contract break change (status)",
+  "file": "pull-requests/pr-1001.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1002",
+  "category": "pull-requests",
+  "title": "PR #1002: Fix INC-2401: Rolled back cart-service to the previous release",
+  "file": "pull-requests/pr-1002.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1003",
+  "category": "pull-requests",
+  "title": "PR #1003: audit: timeout cascade change (status)",
+  "file": "pull-requests/pr-1003.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1004",
+  "category": "pull-requests",
+  "title": "PR #1004: Fix INC-2402: Added a 1500 ms client timeout and a circuit breaker in order-service",
+  "file": "pull-requests/pr-1004.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1005",
+  "category": "pull-requests",
+  "title": "PR #1005: product: event schema drift change (sku)",
+  "file": "pull-requests/pr-1005.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1006",
+  "category": "pull-requests",
+  "title": "PR #1006: Fix INC-2403: Republished the missing events from the outbox and restored `sku`",
+  "file": "pull-requests/pr-1006.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1007",
+  "category": "pull-requests",
+  "title": "PR #1007: shipping: migration lock change (trackingNumber)",
+  "file": "pull-requests/pr-1007.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1008",
+  "category": "pull-requests",
+  "title": "PR #1008: Fix INC-2404: Split the migration into expand/contract steps and moved index creation to CREATE INDEX CO",
+  "file": "pull-requests/pr-1008.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1009",
+  "category": "pull-requests",
+  "title": "PR #1009: payment: duplicate processing change (status)",
+  "file": "pull-requests/pr-1009.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1010",
+  "category": "pull-requests",
+  "title": "PR #1010: Fix INC-2405: Introduced an idempotency key per order and a unique constraint",
+  "file": "pull-requests/pr-1010.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1011",
+  "category": "pull-requests",
+  "title": "PR #1011: pricing: cache stampede change (amount)",
+  "file": "pull-requests/pr-1011.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1012",
+  "category": "pull-requests",
+  "title": "PR #1012: Fix INC-2406: Added request coalescing and jittered TTLs for pricing:{productId}:{region}.",
+  "file": "pull-requests/pr-1012.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1013",
+  "category": "pull-requests",
+  "title": "PR #1013: analytics: config error change (status)",
+  "file": "pull-requests/pr-1013.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1014",
+  "category": "pull-requests",
+  "title": "PR #1014: Fix INC-2407: Added a readiness check that verifies the database connection",
+  "file": "pull-requests/pr-1014.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1015",
+  "category": "pull-requests",
+  "title": "PR #1015: user: auth claim change (userId)",
+  "file": "pull-requests/pr-1015.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1016",
+  "category": "pull-requests",
+  "title": "PR #1016: Fix INC-2408: Restored the userId claim and added a compatibility shim that accepts both userId and sub.",
+  "file": "pull-requests/pr-1016.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1017",
+  "category": "pull-requests",
+  "title": "PR #1017: search: index mapping change (status)",
+  "file": "pull-requests/pr-1017.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1018",
+  "category": "pull-requests",
+  "title": "PR #1018: Fix INC-2409: Reindexed with the correct mapping",
+  "file": "pull-requests/pr-1018.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1019",
+  "category": "pull-requests",
+  "title": "PR #1019: payment: data precision change (status)",
+  "file": "pull-requests/pr-1019.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1020",
+  "category": "pull-requests",
+  "title": "PR #1020: Fix INC-2410: All producers now emit ISO-8601 UTC timestamps",
+  "file": "pull-requests/pr-1020.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1021",
+  "category": "pull-requests",
+  "title": "PR #1021: review: contract break change (status)",
+  "file": "pull-requests/pr-1021.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1022",
+  "category": "pull-requests",
+  "title": "PR #1022: Fix INC-2411: Rolled back review-service to the previous release",
+  "file": "pull-requests/pr-1022.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1023",
+  "category": "pull-requests",
+  "title": "PR #1023: demand-forecast: timeout cascade change (status)",
+  "file": "pull-requests/pr-1023.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1024",
+  "category": "pull-requests",
+  "title": "PR #1024: Fix INC-2412: Added a 2000 ms client timeout and a circuit breaker in inventory-service",
+  "file": "pull-requests/pr-1024.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1025",
+  "category": "pull-requests",
+  "title": "PR #1025: order: event schema drift change (totalAmount)",
+  "file": "pull-requests/pr-1025.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1026",
+  "category": "pull-requests",
+  "title": "PR #1026: Fix INC-2413: Republished the missing events from the outbox and restored `totalAmount`",
+  "file": "pull-requests/pr-1026.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1027",
+  "category": "pull-requests",
+  "title": "PR #1027: payment: migration lock change (status)",
+  "file": "pull-requests/pr-1027.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1028",
+  "category": "pull-requests",
+  "title": "PR #1028: Fix INC-2414: Split the migration into expand/contract steps and moved index creation to CREATE INDEX CO",
+  "file": "pull-requests/pr-1028.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1029",
+  "category": "pull-requests",
+  "title": "PR #1029: review-analysis: duplicate processing change (status)",
+  "file": "pull-requests/pr-1029.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1030",
+  "category": "pull-requests",
+  "title": "PR #1030: Fix INC-2415: Introduced an idempotency key per order and a unique constraint",
+  "file": "pull-requests/pr-1030.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1031",
+  "category": "pull-requests",
+  "title": "PR #1031: pricing: cache stampede change (amount)",
+  "file": "pull-requests/pr-1031.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1032",
+  "category": "pull-requests",
+  "title": "PR #1032: Fix INC-2416: Added request coalescing and jittered TTLs for pricing:{productId}:{region}.",
+  "file": "pull-requests/pr-1032.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1033",
+  "category": "pull-requests",
+  "title": "PR #1033: pricing: config error change (amount)",
+  "file": "pull-requests/pr-1033.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1034",
+  "category": "pull-requests",
+  "title": "PR #1034: Fix INC-2417: Added a readiness check that verifies the database connection",
+  "file": "pull-requests/pr-1034.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1035",
+  "category": "pull-requests",
+  "title": "PR #1035: user: auth claim change (userId)",
+  "file": "pull-requests/pr-1035.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1036",
+  "category": "pull-requests",
+  "title": "PR #1036: Fix INC-2418: Restored the userId claim and added a compatibility shim that accepts both userId and sub.",
+  "file": "pull-requests/pr-1036.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1037",
+  "category": "pull-requests",
+  "title": "PR #1037: search: index mapping change (status)",
+  "file": "pull-requests/pr-1037.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1038",
+  "category": "pull-requests",
+  "title": "PR #1038: Fix INC-2419: Reindexed with the correct mapping",
+  "file": "pull-requests/pr-1038.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1039",
+  "category": "pull-requests",
+  "title": "PR #1039: shipping: data precision change (trackingNumber)",
+  "file": "pull-requests/pr-1039.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1040",
+  "category": "pull-requests",
+  "title": "PR #1040: Fix INC-2420: All producers now emit ISO-8601 UTC timestamps",
+  "file": "pull-requests/pr-1040.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1041",
+  "category": "pull-requests",
+  "title": "PR #1041: demand-forecast: contract break change (status)",
+  "file": "pull-requests/pr-1041.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1042",
+  "category": "pull-requests",
+  "title": "PR #1042: Fix INC-2421: Rolled back demand-forecast-service to the previous release",
+  "file": "pull-requests/pr-1042.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1043",
+  "category": "pull-requests",
+  "title": "PR #1043: pricing: timeout cascade change (amount)",
+  "file": "pull-requests/pr-1043.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1044",
+  "category": "pull-requests",
+  "title": "PR #1044: Fix INC-2422: Added a 1500 ms client timeout and a circuit breaker in order-service",
+  "file": "pull-requests/pr-1044.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1045",
+  "category": "pull-requests",
+  "title": "PR #1045: shipping: event schema drift change (trackingNumber)",
+  "file": "pull-requests/pr-1045.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1046",
+  "category": "pull-requests",
+  "title": "PR #1046: Fix INC-2423: Republished the missing events from the outbox and restored `trackingNumber`",
+  "file": "pull-requests/pr-1046.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1047",
+  "category": "pull-requests",
+  "title": "PR #1047: product: migration lock change (sku)",
+  "file": "pull-requests/pr-1047.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1048",
+  "category": "pull-requests",
+  "title": "PR #1048: Fix INC-2424: Split the migration into expand/contract steps and moved index creation to CREATE INDEX CO",
+  "file": "pull-requests/pr-1048.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1049",
+  "category": "pull-requests",
+  "title": "PR #1049: audit: duplicate processing change (status)",
+  "file": "pull-requests/pr-1049.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1050",
+  "category": "pull-requests",
+  "title": "PR #1050: Fix INC-2425: Introduced an idempotency key per order and a unique constraint",
+  "file": "pull-requests/pr-1050.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1051",
+  "category": "pull-requests",
+  "title": "PR #1051: cart: cache stampede change (status)",
+  "file": "pull-requests/pr-1051.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1052",
+  "category": "pull-requests",
+  "title": "PR #1052: Fix INC-2426: Added request coalescing and jittered TTLs for cart:{customerId}.",
+  "file": "pull-requests/pr-1052.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1053",
+  "category": "pull-requests",
+  "title": "PR #1053: payment: config error change (status)",
+  "file": "pull-requests/pr-1053.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1054",
+  "category": "pull-requests",
+  "title": "PR #1054: Fix INC-2427: Added a readiness check that verifies the database connection",
+  "file": "pull-requests/pr-1054.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1055",
+  "category": "pull-requests",
+  "title": "PR #1055: user: auth claim change (userId)",
+  "file": "pull-requests/pr-1055.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1056",
+  "category": "pull-requests",
+  "title": "PR #1056: Fix INC-2428: Restored the userId claim and added a compatibility shim that accepts both userId and sub.",
+  "file": "pull-requests/pr-1056.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1057",
+  "category": "pull-requests",
+  "title": "PR #1057: search: index mapping change (status)",
+  "file": "pull-requests/pr-1057.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1058",
+  "category": "pull-requests",
+  "title": "PR #1058: Fix INC-2429: Reindexed with the correct mapping",
+  "file": "pull-requests/pr-1058.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1059",
+  "category": "pull-requests",
+  "title": "PR #1059: order: data precision change (totalAmount)",
+  "file": "pull-requests/pr-1059.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1060",
+  "category": "pull-requests",
+  "title": "PR #1060: Fix INC-2430: All producers now emit ISO-8601 UTC timestamps",
+  "file": "pull-requests/pr-1060.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1061",
+  "category": "pull-requests",
+  "title": "PR #1061: cart: contract break change (status)",
+  "file": "pull-requests/pr-1061.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1062",
+  "category": "pull-requests",
+  "title": "PR #1062: Fix INC-2431: Rolled back cart-service to the previous release",
+  "file": "pull-requests/pr-1062.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1063",
+  "category": "pull-requests",
+  "title": "PR #1063: cart: timeout cascade change (status)",
+  "file": "pull-requests/pr-1063.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1064",
+  "category": "pull-requests",
+  "title": "PR #1064: Fix INC-2432: Added a 2000 ms client timeout and a circuit breaker in order-service",
+  "file": "pull-requests/pr-1064.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1065",
+  "category": "pull-requests",
+  "title": "PR #1065: shipping: event schema drift change (trackingNumber)",
+  "file": "pull-requests/pr-1065.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1066",
+  "category": "pull-requests",
+  "title": "PR #1066: Fix INC-2433: Republished the missing events from the outbox and restored `trackingNumber`",
+  "file": "pull-requests/pr-1066.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1067",
+  "category": "pull-requests",
+  "title": "PR #1067: product: migration lock change (sku)",
+  "file": "pull-requests/pr-1067.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1068",
+  "category": "pull-requests",
+  "title": "PR #1068: Fix INC-2434: Split the migration into expand/contract steps and moved index creation to CREATE INDEX CO",
+  "file": "pull-requests/pr-1068.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1069",
+  "category": "pull-requests",
+  "title": "PR #1069: inventory: duplicate processing change (reservationId)",
+  "file": "pull-requests/pr-1069.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1070",
+  "category": "pull-requests",
+  "title": "PR #1070: Fix INC-2435: Introduced an idempotency key per order and a unique constraint",
+  "file": "pull-requests/pr-1070.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1071",
+  "category": "pull-requests",
+  "title": "PR #1071: cart: cache stampede change (status)",
+  "file": "pull-requests/pr-1071.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1072",
+  "category": "pull-requests",
+  "title": "PR #1072: Fix INC-2436: Added request coalescing and jittered TTLs for cart:{customerId}.",
+  "file": "pull-requests/pr-1072.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1073",
+  "category": "pull-requests",
+  "title": "PR #1073: product: config error change (sku)",
+  "file": "pull-requests/pr-1073.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1074",
+  "category": "pull-requests",
+  "title": "PR #1074: Fix INC-2437: Added a readiness check that verifies the database connection",
+  "file": "pull-requests/pr-1074.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1075",
+  "category": "pull-requests",
+  "title": "PR #1075: user: auth claim change (userId)",
+  "file": "pull-requests/pr-1075.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1076",
+  "category": "pull-requests",
+  "title": "PR #1076: Fix INC-2438: Restored the userId claim and added a compatibility shim that accepts both userId and sub.",
+  "file": "pull-requests/pr-1076.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1077",
+  "category": "pull-requests",
+  "title": "PR #1077: search: index mapping change (status)",
+  "file": "pull-requests/pr-1077.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1078",
+  "category": "pull-requests",
+  "title": "PR #1078: Fix INC-2439: Reindexed with the correct mapping",
+  "file": "pull-requests/pr-1078.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1079",
+  "category": "pull-requests",
+  "title": "PR #1079: order: data precision change (totalAmount)",
+  "file": "pull-requests/pr-1079.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1080",
+  "category": "pull-requests",
+  "title": "PR #1080: Fix INC-2440: All producers now emit ISO-8601 UTC timestamps",
+  "file": "pull-requests/pr-1080.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1081",
+  "category": "pull-requests",
+  "title": "PR #1081: Return { subtotal, tax, total, currency } from the pricing API",
+  "file": "pull-requests/pr-1081.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1082",
+  "category": "pull-requests",
+  "title": "PR #1082: Switch product id from SKU to UUID in ProductUpdated",
+  "file": "pull-requests/pr-1082.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1083",
+  "category": "pull-requests",
+  "title": "PR #1083: Rename token claim userId to sub",
+  "file": "pull-requests/pr-1083.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1084",
+  "category": "pull-requests",
+  "title": "PR #1084: Drop orders.currency and derive it from payments",
+  "file": "pull-requests/pr-1084.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1085",
+  "category": "pull-requests",
+  "title": "PR #1085: Remove reservation expiry to simplify the sweeper",
+  "file": "pull-requests/pr-1085.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1086",
+  "category": "pull-requests",
+  "title": "PR #1086: Send notifications synchronously from order-service",
+  "file": "pull-requests/pr-1086.md",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1087",
+  "category": "pull-requests",
+  "title": "PR #1087: Add max 50 lines per cart and quantity validation",
+  "file": "pull-requests/pr-1087.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1088",
+  "category": "pull-requests",
+  "title": "PR #1088: Credit points on PAID instead of CREATED",
+  "file": "pull-requests/pr-1088.md",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1089",
+  "category": "pull-requests",
+  "title": "PR #1089: Add RETURNED shipment status",
+  "file": "pull-requests/pr-1089.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1090",
+  "category": "pull-requests",
+  "title": "PR #1090: Add VELOCITY reason code",
+  "file": "pull-requests/pr-1090.md",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1091",
+  "category": "pull-requests",
+  "title": "PR #1091: Store model_version with every forecast",
+  "file": "pull-requests/pr-1091.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1092",
+  "category": "pull-requests",
+  "title": "PR #1092: Enforce one review per product per customer",
+  "file": "pull-requests/pr-1092.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1093",
+  "category": "pull-requests",
+  "title": "PR #1093: Record actor_id for system actions",
+  "file": "pull-requests/pr-1093.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1094",
+  "category": "pull-requests",
+  "title": "PR #1094: Exclude inactive products from results",
+  "file": "pull-requests/pr-1094.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1095",
+  "category": "pull-requests",
+  "title": "PR #1095: Exclude products with negative sentiment",
+  "file": "pull-requests/pr-1095.md",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1096",
+  "category": "pull-requests",
+  "title": "PR #1096: Add per-subject rate limit of 120 req/min",
+  "file": "pull-requests/pr-1096.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1097",
+  "category": "pull-requests",
+  "title": "PR #1097: Show shipment timeline on tickets",
+  "file": "pull-requests/pr-1097.md",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1098",
+  "category": "pull-requests",
+  "title": "PR #1098: Partition commerce_events by month",
+  "file": "pull-requests/pr-1098.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1099",
+  "category": "pull-requests",
+  "title": "PR #1099: Make authorization idempotent per order",
+  "file": "pull-requests/pr-1099.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "pr-1100",
+  "category": "pull-requests",
+  "title": "PR #1100: Release expired reservations every 60 seconds",
+  "file": "pull-requests/pr-1100.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-analytics",
+  "category": "testing",
+  "title": "analytics-service test documentation",
+  "file": "testing/test-analytics.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-api-gateway",
+  "category": "testing",
+  "title": "api-gateway test documentation",
+  "file": "testing/test-api-gateway.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-audit",
+  "category": "testing",
+  "title": "audit-service test documentation",
+  "file": "testing/test-audit.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-cart",
+  "category": "testing",
+  "title": "cart-service test documentation",
+  "file": "testing/test-cart.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-customer-support",
+  "category": "testing",
+  "title": "customer-support-service test documentation",
+  "file": "testing/test-customer-support.md",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-demand-forecast",
+  "category": "testing",
+  "title": "demand-forecast-service test documentation",
+  "file": "testing/test-demand-forecast.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-fraud-detection",
+  "category": "testing",
+  "title": "fraud-detection-service test documentation",
+  "file": "testing/test-fraud-detection.md",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-inventory",
+  "category": "testing",
+  "title": "inventory-service test documentation",
+  "file": "testing/test-inventory.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-loyalty",
+  "category": "testing",
+  "title": "loyalty-service test documentation",
+  "file": "testing/test-loyalty.md",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-notification",
+  "category": "testing",
+  "title": "notification-service test documentation",
+  "file": "testing/test-notification.md",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-order",
+  "category": "testing",
+  "title": "order-service test documentation",
+  "file": "testing/test-order.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-payment",
+  "category": "testing",
+  "title": "payment-service test documentation",
+  "file": "testing/test-payment.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-pricing",
+  "category": "testing",
+  "title": "pricing-service test documentation",
+  "file": "testing/test-pricing.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-product",
+  "category": "testing",
+  "title": "product-service test documentation",
+  "file": "testing/test-product.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-recommendation",
+  "category": "testing",
+  "title": "recommendation-service test documentation",
+  "file": "testing/test-recommendation.md",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-review-analysis",
+  "category": "testing",
+  "title": "review-analysis-service test documentation",
+  "file": "testing/test-review-analysis.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-review",
+  "category": "testing",
+  "title": "review-service test documentation",
+  "file": "testing/test-review.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-search",
+  "category": "testing",
+  "title": "search-service test documentation",
+  "file": "testing/test-search.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-shipping",
+  "category": "testing",
+  "title": "shipping-service test documentation",
+  "file": "testing/test-shipping.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-user",
+  "category": "testing",
+  "title": "user-service test documentation",
+  "file": "testing/test-user.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "test-plan-release",
+  "category": "testing",
+  "title": "Release test plan",
+  "file": "testing/test-plan-release.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "test-e2e-checkout",
+  "category": "testing",
+  "title": "End-to-end checkout test",
+  "file": "testing/test-e2e-checkout.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "test-coverage-summary",
+  "category": "testing",
+  "title": "Test coverage and known gaps summary",
+  "file": "testing/test-coverage-summary.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "runbook-analytics",
+  "category": "operations",
+  "title": "analytics-service runbook",
+  "file": "operations/runbook-analytics.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-api-gateway",
+  "category": "operations",
+  "title": "api-gateway runbook",
+  "file": "operations/runbook-api-gateway.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-audit",
+  "category": "operations",
+  "title": "audit-service runbook",
+  "file": "operations/runbook-audit.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-cart",
+  "category": "operations",
+  "title": "cart-service runbook",
+  "file": "operations/runbook-cart.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-customer-support",
+  "category": "operations",
+  "title": "customer-support-service runbook",
+  "file": "operations/runbook-customer-support.md",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-demand-forecast",
+  "category": "operations",
+  "title": "demand-forecast-service runbook",
+  "file": "operations/runbook-demand-forecast.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-fraud-detection",
+  "category": "operations",
+  "title": "fraud-detection-service runbook",
+  "file": "operations/runbook-fraud-detection.md",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-inventory",
+  "category": "operations",
+  "title": "inventory-service runbook",
+  "file": "operations/runbook-inventory.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-loyalty",
+  "category": "operations",
+  "title": "loyalty-service runbook",
+  "file": "operations/runbook-loyalty.md",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-notification",
+  "category": "operations",
+  "title": "notification-service runbook",
+  "file": "operations/runbook-notification.md",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-order",
+  "category": "operations",
+  "title": "order-service runbook",
+  "file": "operations/runbook-order.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-payment",
+  "category": "operations",
+  "title": "payment-service runbook",
+  "file": "operations/runbook-payment.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-pricing",
+  "category": "operations",
+  "title": "pricing-service runbook",
+  "file": "operations/runbook-pricing.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-product",
+  "category": "operations",
+  "title": "product-service runbook",
+  "file": "operations/runbook-product.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-recommendation",
+  "category": "operations",
+  "title": "recommendation-service runbook",
+  "file": "operations/runbook-recommendation.md",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-review-analysis",
+  "category": "operations",
+  "title": "review-analysis-service runbook",
+  "file": "operations/runbook-review-analysis.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-review",
+  "category": "operations",
+  "title": "review-service runbook",
+  "file": "operations/runbook-review.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-search",
+  "category": "operations",
+  "title": "search-service runbook",
+  "file": "operations/runbook-search.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-shipping",
+  "category": "operations",
+  "title": "shipping-service runbook",
+  "file": "operations/runbook-shipping.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "runbook-user",
+  "category": "operations",
+  "title": "user-service runbook",
+  "file": "operations/runbook-user.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "ops-environment-configuration",
+  "category": "operations",
+  "title": "Environment configuration",
+  "file": "operations/ops-environment-configuration.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "runbook"
+ },
+ {
+  "id": "ops-release-process",
+  "category": "operations",
+  "title": "Release process",
+  "file": "operations/ops-release-process.md",
+  "services": [],
+  "source_type": "runbook"
+ },
+ {
+  "id": "ops-monitoring",
+  "category": "operations",
+  "title": "Monitoring and observability",
+  "file": "operations/ops-monitoring.md",
+  "services": [],
+  "source_type": "runbook"
+ },
+ {
+  "id": "ops-on-call",
+  "category": "operations",
+  "title": "On-call procedure",
+  "file": "operations/ops-on-call.md",
+  "services": [],
+  "source_type": "runbook"
+ },
+ {
+  "id": "ops-rollback-playbook",
+  "category": "operations",
+  "title": "Rollback playbook",
+  "file": "operations/ops-rollback-playbook.md",
+  "services": [],
+  "source_type": "runbook"
+ },
+ {
+  "id": "db-analytics",
+  "category": "database",
+  "title": "analytics-service data model",
+  "file": "database/db-analytics.md",
+  "services": [
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-api-gateway",
+  "category": "database",
+  "title": "api-gateway data model",
+  "file": "database/db-api-gateway.md",
+  "services": [
+   "api-gateway"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-audit",
+  "category": "database",
+  "title": "audit-service data model",
+  "file": "database/db-audit.md",
+  "services": [
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-cart",
+  "category": "database",
+  "title": "cart-service data model",
+  "file": "database/db-cart.md",
+  "services": [
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-customer-support",
+  "category": "database",
+  "title": "customer-support-service data model",
+  "file": "database/db-customer-support.md",
+  "services": [
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-demand-forecast",
+  "category": "database",
+  "title": "demand-forecast-service data model",
+  "file": "database/db-demand-forecast.md",
+  "services": [
+   "demand-forecast-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-fraud-detection",
+  "category": "database",
+  "title": "fraud-detection-service data model",
+  "file": "database/db-fraud-detection.md",
+  "services": [
+   "fraud-detection-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-inventory",
+  "category": "database",
+  "title": "inventory-service data model",
+  "file": "database/db-inventory.md",
+  "services": [
+   "inventory-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-loyalty",
+  "category": "database",
+  "title": "loyalty-service data model",
+  "file": "database/db-loyalty.md",
+  "services": [
+   "loyalty-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-notification",
+  "category": "database",
+  "title": "notification-service data model",
+  "file": "database/db-notification.md",
+  "services": [
+   "notification-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-order",
+  "category": "database",
+  "title": "order-service data model",
+  "file": "database/db-order.md",
+  "services": [
+   "order-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-payment",
+  "category": "database",
+  "title": "payment-service data model",
+  "file": "database/db-payment.md",
+  "services": [
+   "payment-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-pricing",
+  "category": "database",
+  "title": "pricing-service data model",
+  "file": "database/db-pricing.md",
+  "services": [
+   "pricing-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-product",
+  "category": "database",
+  "title": "product-service data model",
+  "file": "database/db-product.md",
+  "services": [
+   "product-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-recommendation",
+  "category": "database",
+  "title": "recommendation-service data model",
+  "file": "database/db-recommendation.md",
+  "services": [
+   "recommendation-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-review-analysis",
+  "category": "database",
+  "title": "review-analysis-service data model",
+  "file": "database/db-review-analysis.md",
+  "services": [
+   "review-analysis-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-review",
+  "category": "database",
+  "title": "review-service data model",
+  "file": "database/db-review.md",
+  "services": [
+   "review-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-search",
+  "category": "database",
+  "title": "search-service data model",
+  "file": "database/db-search.md",
+  "services": [
+   "search-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-shipping",
+  "category": "database",
+  "title": "shipping-service data model",
+  "file": "database/db-shipping.md",
+  "services": [
+   "shipping-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-user",
+  "category": "database",
+  "title": "user-service data model",
+  "file": "database/db-user.md",
+  "services": [
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-relationships",
+  "category": "database",
+  "title": "Cross-service data relationships",
+  "file": "database/db-relationships.md",
+  "services": [],
+  "source_type": "document"
+ },
+ {
+  "id": "db-stored-procedures",
+  "category": "database",
+  "title": "Stored procedures and functions",
+  "file": "database/db-stored-procedures.md",
+  "services": [
+   "inventory-service",
+   "loyalty-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "data-event-catalog",
+  "category": "database",
+  "title": "Integration event catalog",
+  "file": "database/data-event-catalog.md",
+  "services": [
+   "analytics-service",
+   "api-gateway",
+   "audit-service",
+   "cart-service",
+   "customer-support-service",
+   "demand-forecast-service",
+   "fraud-detection-service",
+   "inventory-service",
+   "loyalty-service",
+   "notification-service",
+   "order-service",
+   "payment-service",
+   "pricing-service",
+   "product-service",
+   "recommendation-service",
+   "review-analysis-service",
+   "review-service",
+   "search-service",
+   "shipping-service",
+   "user-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "event-ordercreated",
+  "category": "database",
+  "title": "OrderCreated event schema",
+  "file": "database/event-ordercreated.md",
+  "services": [
+   "order-service",
+   "payment-service",
+   "shipping-service",
+   "notification-service",
+   "analytics-service",
+   "loyalty-service",
+   "audit-service",
+   "fraud-detection-service",
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "event-paymentauthorized",
+  "category": "database",
+  "title": "PaymentAuthorized event schema",
+  "file": "database/event-paymentauthorized.md",
+  "services": [
+   "payment-service",
+   "order-service",
+   "analytics-service",
+   "audit-service",
+   "notification-service",
+   "customer-support-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "event-inventoryreserved",
+  "category": "database",
+  "title": "InventoryReserved event schema",
+  "file": "database/event-inventoryreserved.md",
+  "services": [
+   "inventory-service",
+   "order-service",
+   "demand-forecast-service",
+   "analytics-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "event-productupdated",
+  "category": "database",
+  "title": "ProductUpdated event schema",
+  "file": "database/event-productupdated.md",
+  "services": [
+   "product-service",
+   "search-service",
+   "recommendation-service",
+   "inventory-service",
+   "demand-forecast-service",
+   "review-service",
+   "cart-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "event-shipmentcreated",
+  "category": "database",
+  "title": "ShipmentCreated event schema",
+  "file": "database/event-shipmentcreated.md",
+  "services": [
+   "shipping-service",
+   "order-service",
+   "notification-service",
+   "analytics-service",
+   "customer-support-service",
+   "audit-service"
+  ],
+  "source_type": "document"
+ },
+ {
+  "id": "db-nosql-and-caches",
+  "category": "database",
+  "title": "NoSQL stores, search index and caches",
+  "file": "database/db-nosql-and-caches.md",
+  "services": [
+   "review-service",
+   "review-analysis-service",
+   "customer-support-service",
+   "search-service",
+   "recommendation-service",
+   "analytics-service",
+   "cart-service",
+   "pricing-service",
+   "api-gateway"
+  ],
+  "source_type": "document"
+ }
+]

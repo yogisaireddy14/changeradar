@@ -9,7 +9,20 @@ __pycache__/
 node_modules/
 .next/
 dist/
-backend/data/
+backend/data/*
+!backend/data/golden/
+backend/data/golden/*
+!backend/data/golden/pr.jsonl
+!backend/data/golden/qa.jsonl
+!backend/data/omnicommerce/
+backend/data/omnicommerce/*
+!backend/data/omnicommerce/golden/
+!backend/data/omnicommerce/knowledge/
+backend/data/omnicommerce/golden/*
+!backend/data/omnicommerce/golden/pr.jsonl
+!backend/data/omnicommerce/golden/qa.jsonl
+backend/data/omnicommerce/knowledge/*
+!backend/data/omnicommerce/knowledge/index.json
 *.db
 *.sqlite3
 

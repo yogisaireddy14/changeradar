@@ -86,7 +86,9 @@ def _spans(db: Session, application_id: str, since: datetime, until: datetime | 
                                          TelemetrySignal.observed_at >= since)
     if until:
         stmt = stmt.where(TelemetrySignal.observed_at < until)
-    return list(db.scalars(stmt.order_by(TelemetrySignal.observed_at).limit(50000)))
+    # A row cap silently dropped the newest failures on busy applications.
+    # Metrics and SLOs must cover the complete requested time window.
+    return list(db.scalars(stmt.order_by(TelemetrySignal.observed_at)))
 
 
 def service_window(db: Session, application_id: str, start: datetime, end: datetime, services: set[str] | None = None) -> dict:
@@ -143,8 +145,11 @@ def _overview(db: Session, application_id: str, window_minutes: int = 60) -> dic
             status = "breaching"
         elif budget_left < 50:
             status = "at_risk"
+        last_seen = max(_utc(r.observed_at) for r in rows)
+        if status == "healthy" and now - last_seen > timedelta(minutes=2):
+            status = "stale"
         services.append({"service": svc, **m, "availability": availability, "error_budget_remaining": max(budget_left, -100.0),
-                         "status": status, "last_seen": max(_utc(r.observed_at) for r in rows)})
+                         "status": status, "last_seen": last_seen})
 
     routes: dict[tuple, list] = defaultdict(list)
     for s in server:
@@ -306,6 +311,10 @@ def query_prometheus(source: ObservabilitySource, window_minutes: int = 60) -> d
 
 async def refresh_source(db: Session, source: ObservabilitySource, window_minutes: int = 60) -> dict:
     try:
+        if source.kind == "grafana_cloud":
+            from app.services.grafana_cloud import sync_source
+            from starlette.concurrency import run_in_threadpool
+            return await run_in_threadpool(sync_source, db, source, window_minutes)
         if source.kind == "scrape":
             return {"kind": "scrape", **scrape_targets(db, source)}
         if source.kind == "prometheus":

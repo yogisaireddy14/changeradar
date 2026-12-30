@@ -32,7 +32,7 @@ export default function ObservabilityPage() {
       <PageHead title="Observability" sub="Live health of the deployed application from OpenTelemetry traces, metrics and logs: rate, errors and latency per service and route, SLOs and error budgets, with deployments marked on the timeline."
         actions={<><div className="seg">{WINDOWS.map((w) => <button key={w} className={win === w ? "active" : ""} onClick={() => setWin(w)}>{w < 60 ? `${w}m` : w < 1440 ? `${w / 60}h` : "24h"}</button>)}</div><Link className="btn sm" href="/integrations?tab=observability">Sources</Link></>} />
       <ErrorBox error={error} />
-      {o && !o.freshness.last_signal_at ? <Card><Empty title="No telemetry received yet" action={<Link className="btn primary" href="/integrations?tab=observability">Connect OpenTelemetry</Link>}>Point your application or OpenTelemetry Collector at ChangeRadar&apos;s OTLP endpoint, or add a Prometheus source.</Empty></Card> : o && <>
+      {o && !o.freshness.last_signal_at ? <Card><Empty title="No telemetry received yet" action={<Link className="btn primary" href="/integrations?tab=observability">Connect telemetry</Link>}>Add a Grafana Cloud source to read your application&apos;s telemetry, or connect an OTLP or Prometheus source.</Empty></Card> : o && <>
         <div className="grid g6">
           <Stat label="Requests / min" value={fmt(o.totals.rpm, 1)} sub={`${o.totals.requests} in window`} />
           <Stat label="Server errors" value={`${fmt(o.totals.error_rate, 2)}%`} tone={o.totals.error_rate > 100 - o.slo.availability ? "bad" : "good"} sub={`${o.totals.errors} × 5xx`} />
