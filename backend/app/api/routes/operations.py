@@ -1,7 +1,9 @@
 from datetime import datetime, timezone, timedelta
 from hashlib import sha256
 from statistics import mean, pstdev, median
+from threading import Lock
 from fastapi import APIRouter, Depends, HTTPException, Header, Request, Response
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from sqlalchemy import select, desc, func
 from sqlalchemy.orm import Session
@@ -12,6 +14,10 @@ from app.models.phase9_10 import DeploymentRecord, TelemetrySignal, IncidentReco
 from app.services.dependency_graph import get_application_graph, get_blast_radius
 
 router = APIRouter(prefix="/operations", tags=["deployment and observability"])
+
+# SQLite has one writer. Keep ingestion batches from contending with each
+# other within this process; other writers still use SQLite's busy timeout.
+_sqlite_telemetry_lock = Lock()
 
 def _utc(value):
     if value is None: return datetime.now(timezone.utc)
@@ -91,6 +97,13 @@ def list_deployments(application_id: str, limit: int = 50, db: Session = Depends
 
 @router.post("/telemetry/ingest", status_code=202)
 def ingest_signals(payload: SignalBatch, db: Session = Depends(get_db)):
+    if db.get_bind().dialect.name == "sqlite":
+        with _sqlite_telemetry_lock:
+            return _ingest_signals(payload, db)
+    return _ingest_signals(payload, db)
+
+
+def _ingest_signals(payload: SignalBatch, db: Session):
     if len(payload.signals) > settings.telemetry_max_batch_size:
         raise HTTPException(413, f"Telemetry batch exceeds configured limit ({settings.telemetry_max_batch_size}).")
     inserted, anomalous, anomaly_rows = [], [], []
@@ -280,7 +293,7 @@ async def ingest_otlp_metrics(request: Request, application_id: str | None = Non
                     ))
     if not signals:
         return {"accepted": 0, "message": "No numeric OTLP metric data points found."}
-    return ingest_signals(SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
+    return await run_in_threadpool(ingest_signals, SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
 
 
 @router.post("/otlp/v1/logs", status_code=202)
@@ -309,7 +322,7 @@ async def ingest_otlp_logs(request: Request, application_id: str | None = None,
                 ))
     if not signals:
         return {"accepted": 0, "message": "No OTLP log records found."}
-    return ingest_signals(SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
+    return await run_in_threadpool(ingest_signals, SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
 
 
 @router.post("/otlp/v1/traces", status_code=202)
@@ -343,7 +356,7 @@ async def ingest_otlp_traces(request: Request, application_id: str | None = None
                 ))
     if not signals:
         return {"accepted": 0, "message": "No OTLP spans found."}
-    return ingest_signals(SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
+    return await run_in_threadpool(ingest_signals, SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
 
 
 @router.get("/telemetry")
