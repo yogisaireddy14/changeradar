@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import timezone
 from email.utils import parsedate_to_datetime
+import re
 import time
 
 COOLDOWN = 300
@@ -91,17 +92,45 @@ def record_failure(exc: Exception, role: str = "general") -> None:
     }
 
 
+_THINK_OPEN = re.compile(r"<think\s*>", re.IGNORECASE)
+_THINK_CLOSE = re.compile(r"</think\s*>", re.IGNORECASE)
+
+
+def _without_think_sections(text: str) -> str:
+    """Exclude tagged model reasoning, including an incomplete final section."""
+    visible = []
+    pos = 0
+    while True:
+        opening = _THINK_OPEN.search(text, pos)
+        closing = _THINK_CLOSE.search(text, pos)
+        if closing and (not opening or closing.start() < opening.start()):
+            # Some providers prefill the opening tag and only emit the close.
+            pos = closing.end()
+            continue
+        if not opening:
+            visible.append(text[pos:])
+            break
+        visible.append(text[pos:opening.start()])
+        closing = _THINK_CLOSE.search(text, opening.end())
+        if not closing:
+            break  # Never expose a truncated, unclosed reasoning section.
+        pos = closing.end()
+    return "".join(visible)
+
+
 def message_text(content) -> str:
-    """Extract textual content from chat-completions and Responses API messages."""
+    """Extract final text, excluding structured or tagged reasoning."""
     if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        return "\n".join(
+        text = content
+    elif isinstance(content, list):
+        text = "\n".join(
             block if isinstance(block, str) else block.get("text", "")
             for block in content
             if isinstance(block, str) or (isinstance(block, dict) and block.get("type") in {"text", "output_text"} and isinstance(block.get("text"), str))
         )
-    return ""
+    else:
+        return ""
+    return _without_think_sections(text)
 
 def complete(system: str, user: str, role: str = "general", purpose: str | None = None) -> tuple[str | None, str | None]:
     """Returns (text, model_name) or (None, None) when no model is usable. Recorded on the current AI run, if any."""
