@@ -76,6 +76,11 @@ async def lifespan(app: FastAPI):
                 await asyncio.sleep(max(15, settings.grafana_sync_seconds))
 
         grafana_worker = asyncio.create_task(_grafana_loop())
+    cosmos_worker = None
+    if settings.cosmos_telemetry_enabled:
+        import asyncio
+        from app.services.cosmos_telemetry import run as consume_cosmos_telemetry
+        cosmos_worker = asyncio.create_task(consume_cosmos_telemetry())
     try:
         yield
     finally:
@@ -83,6 +88,8 @@ async def lifespan(app: FastAPI):
             detector.cancel()
         if grafana_worker:
             grafana_worker.cancel()
+        if cosmos_worker:
+            cosmos_worker.cancel()
         close_graph_store()
 
 

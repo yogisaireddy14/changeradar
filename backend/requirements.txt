@@ -1,6 +1,8 @@
 fastapi==0.115.12
 uvicorn[standard]==0.34.0
 pydantic-settings==2.8.1
+azure-cosmos>=4.17.2,<5
+azure-identity>=1.17,<2
 sqlalchemy==2.0.39
 
 # LangChain ecosystem
