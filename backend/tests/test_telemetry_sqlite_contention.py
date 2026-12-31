@@ -132,3 +132,61 @@ def test_otlp_signal_types_are_still_ingested(tmp_path):
         kinds = set(db.scalars(select(TelemetrySignal.signal_type)).all())
         assert kinds == {"trace", "metric", "log"}
     engine.dispose()
+
+
+def test_large_otlp_metric_batches_are_not_truncated(tmp_path):
+    from app.api.routes.operations import ingest_otlp_metrics
+    from app.db.base import Base
+    from app.db.session import import_all_models
+    from app.models.application import Application
+    from app.models.phase9_10 import TelemetrySignal
+
+    import_all_models()
+    engine = create_engine(f"sqlite:///{(tmp_path / 'large.sqlite').as_posix()}",
+                           connect_args={"check_same_thread": False})
+    Base.metadata.create_all(engine)
+    Session = sessionmaker(bind=engine, autoflush=False)
+    with Session.begin() as db:
+        app = Application(name="test", slug="test")
+        db.add(app)
+        db.flush()
+        app_id = app.id
+
+    class Request:
+        async def json(self):
+            return {"resourceMetrics": [{"scopeMetrics": [{"metrics": [{
+                "name": "requests", "gauge": {"dataPoints": [{"asInt": "1"}] * 510}
+            }]}]}]}
+
+    with Session() as db:
+        assert asyncio.run(ingest_otlp_metrics(Request(), application_id=app_id, db=db))["accepted"] == 510
+    with Session() as db:
+        assert db.scalar(select(func.count()).select_from(TelemetrySignal)) == 510
+    engine.dispose()
+
+
+def test_large_batch_rolls_back_all_chunks_on_failure(tmp_path, monkeypatch):
+    from app.api.routes.operations import SignalIn, _ingest_otlp_batches
+    from app.core.config import settings
+    from app.db.base import Base
+    from app.db.session import import_all_models
+    from app.models.application import Application
+    from app.models.phase9_10 import TelemetrySignal
+
+    import_all_models()
+    engine = create_engine(f"sqlite:///{(tmp_path / 'rollback.sqlite').as_posix()}")
+    Base.metadata.create_all(engine)
+    Session = sessionmaker(bind=engine, autoflush=False)
+    with Session.begin() as db:
+        app = Application(name="test", slug="test")
+        db.add(app)
+        db.flush()
+        app_id = app.id
+    monkeypatch.setattr(settings, "telemetry_max_batch_size", 1)
+    signals = [SignalIn(application_id=app_id, service="service", signal_type="log"),
+               SignalIn(application_id="missing", service="service", signal_type="log")]
+    with Session() as db, pytest.raises(HTTPException):
+        _ingest_otlp_batches(signals, db)
+    with Session() as db:
+        assert db.scalar(select(func.count()).select_from(TelemetrySignal)) == 0
+    engine.dispose()

@@ -167,7 +167,7 @@ Generated from the code by `backend/scripts/generate_api_entity_matrix.py`. Do n
 | 12 | POST | `/api/v1/enterprise/connectors/sync` | enterprise connectors |
 | 12 | POST | `/api/v1/enterprise/connectors/test` | enterprise connectors |
 
-## Relational entities (33 tables, managed by Alembic)
+## Relational entities (35 tables, managed by Alembic)
 
 | Phase | Table | Columns |
 |---|---|---|
@@ -192,6 +192,8 @@ Generated from the code by `backend/scripts/generate_api_entity_matrix.py`. Do n
 | 9 | `mcp_servers` | id, name, url, enabled, allowed_tools, headers_json, last_status, last_error, created_at, updated_at, organization_id |
 | 9 | `mcp_tool_bindings` | id, capability, server_id, tool_name, argument_map, enabled, last_status, last_used_at, created_at, organization_id |
 | 9 | `release_intelligence_runs` | id, change_analysis_id, application_id, status, specialist_results, overall_summary, recommendations, limitations, created_at, thread_id, mode, completed_specialists, mean_specialist_confidence, error, decision, decided_by, decision_comment, decided_at, updated_at, organization_id |
+| 10 | `cosmos_telemetry_checkpoints` | id, continuation |
+| 10 | `cosmos_telemetry_processed` | id |
 | 10 | `deployment_records` | id, application_id, repository, environment, version, commit_sha, status, deployed_by, metadata_json, started_at, finished_at, change_analysis_id, strategy, verdict, verdict_details, organization_id |
 | 10 | `generated_documents` | id, application_id, change_analysis_id, incident_id, doc_type, title, content_md, knowledge_document_id, created_by, created_at, organization_id |
 | 10 | `incident_records` | id, application_id, title, severity, status, summary, root_cause_hypothesis, impacted_components, evidence, source_signal_ids, first_seen_at, last_seen_at, created_at, classification, owner, deployment_id, change_analysis_id, hypotheses, ticket_ref, acknowledged_at, mitigated_at, resolved_at, organization_id |

@@ -31,6 +31,7 @@ PHASE_BY_TABLE = {
     "knowledge_chunks": "8", "knowledge_evaluation_runs": "8", "mcp_servers": "9", "release_intelligence_runs": "9",
     "deployment_records": "10", "users": "12", "api_tokens": "12", "audit_log": "12", "mcp_tool_bindings": "9",
     "observability_sources": "10", "generated_documents": "10", "incident_events": "11", "telemetry_signals": "10", "incident_records": "10", "remediation_proposals": "10", "ai_runs": "9", "tasks": "11", "release_outcome_records": "8", "learned_lessons": "11",
+    "cosmos_telemetry_processed": "10", "cosmos_telemetry_checkpoints": "10",
 }
 
 

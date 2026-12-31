@@ -121,6 +121,14 @@ class Settings(BaseSettings):
     telemetry_max_batch_size: int = 500
     telemetry_anomaly_zscore: float = 3.5
     telemetry_baseline_min_samples: int = 8
+    cosmos_telemetry_enabled: bool = False
+    cosmos_endpoint: str = ""
+    cosmos_database: str = "changeradar-telemetry"
+    cosmos_container: str = "telemetry"
+    cosmos_application_id: str = ""
+    cosmos_poll_seconds: int = 10
+    cosmos_busy_poll_seconds: float = 1.0
+    cosmos_managed_identity_client_id: str = ""
 
     # Langfuse AI observability (optional; callbacks are disabled without keys).
     langfuse_enabled: bool = False

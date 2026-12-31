@@ -103,7 +103,7 @@ def ingest_signals(payload: SignalBatch, db: Session = Depends(get_db)):
     return _ingest_signals(payload, db)
 
 
-def _ingest_signals(payload: SignalBatch, db: Session):
+def _ingest_signals(payload: SignalBatch, db: Session, *, commit: bool = True):
     if len(payload.signals) > settings.telemetry_max_batch_size:
         raise HTTPException(413, f"Telemetry batch exceeds configured limit ({settings.telemetry_max_batch_size}).")
     inserted, anomalous, anomaly_rows = [], [], []
@@ -189,9 +189,43 @@ def _ingest_signals(payload: SignalBatch, db: Session):
             db.add(incident)
             db.flush()
             incidents_created.append({"incident_id": incident.id, "updated": False})
-    db.commit()
+    if commit:
+        db.commit()
     return {"accepted": len(inserted), "signal_ids": inserted, "anomalies": anomalous,
             "incidents_created": incidents_created}
+
+
+def _ingest_otlp_batches(signals: list[SignalIn], db: Session, cosmos_item_id: str | None = None):
+    """Process all OTLP signals atomically, including batches larger than the API limit."""
+    batch_size = min(settings.telemetry_max_batch_size, 500)
+    if batch_size < 1:
+        raise RuntimeError("telemetry_max_batch_size must be at least 1")
+    result = {"accepted": 0, "signal_ids": [], "anomalies": [], "incidents_created": []}
+
+    def ingest():
+        try:
+            if cosmos_item_id:
+                from app.models.cosmos_telemetry import CosmosTelemetryProcessed
+                if db.get(CosmosTelemetryProcessed, cosmos_item_id):
+                    return result
+                db.add(CosmosTelemetryProcessed(id=cosmos_item_id))
+                db.flush()
+            for offset in range(0, len(signals), batch_size):
+                batch = SignalBatch(signals=signals[offset:offset + batch_size])
+                part = _ingest_signals(batch, db, commit=False)
+                result["accepted"] += part["accepted"]
+                for key in ("signal_ids", "anomalies", "incidents_created"):
+                    result[key].extend(part[key])
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        return result
+
+    if db.get_bind().dialect.name == "sqlite":
+        with _sqlite_telemetry_lock:
+            return ingest()
+    return ingest()
 
 
 
@@ -280,20 +314,22 @@ async def ingest_otlp_metrics(request: Request, application_id: str | None = Non
             for metric in scope.get("metrics", []):
                 name = metric.get("name", "unknown_metric")
                 data = metric.get("gauge") or metric.get("sum") or metric.get("histogram") or {}
-                for point in data.get("dataPoints", [])[:100]:
+                for point in data.get("dataPoints", []):
                     value = point.get("asDouble", point.get("asInt"))
-                    if value is None:
-                        continue
                     attrs = _otlp_attributes(point.get("attributes", []))
-                    signals.append(SignalIn(
-                        application_id=app_id, service=str(service),
-                        signal_type="metric", metric_name=str(name),
-                        metric_value=float(value), attributes=attrs,
-                        observed_at=_otlp_time(point.get("timeUnixNano")),
-                    ))
+                    values = [(str(name), value)] if value is not None else []
+                    if metric.get("histogram"):
+                        values.extend((f"{name}.{suffix}", point[suffix]) for suffix in ("count", "sum") if suffix in point)
+                    for metric_name, metric_value in values:
+                        signals.append(SignalIn(
+                            application_id=app_id, service=str(service),
+                            signal_type="metric", metric_name=metric_name,
+                            metric_value=float(metric_value), attributes=attrs,
+                            observed_at=_otlp_time(point.get("timeUnixNano")),
+                        ))
     if not signals:
         return {"accepted": 0, "message": "No numeric OTLP metric data points found."}
-    return await run_in_threadpool(ingest_signals, SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
+    return await run_in_threadpool(_ingest_otlp_batches, signals, db, getattr(request, "cosmos_item_id", None))
 
 
 @router.post("/otlp/v1/logs", status_code=202)
@@ -322,7 +358,7 @@ async def ingest_otlp_logs(request: Request, application_id: str | None = None,
                 ))
     if not signals:
         return {"accepted": 0, "message": "No OTLP log records found."}
-    return await run_in_threadpool(ingest_signals, SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
+    return await run_in_threadpool(_ingest_otlp_batches, signals, db, getattr(request, "cosmos_item_id", None))
 
 
 @router.post("/otlp/v1/traces", status_code=202)
@@ -356,7 +392,7 @@ async def ingest_otlp_traces(request: Request, application_id: str | None = None
                 ))
     if not signals:
         return {"accepted": 0, "message": "No OTLP spans found."}
-    return await run_in_threadpool(ingest_signals, SignalBatch(signals=signals[:settings.telemetry_max_batch_size]), db)
+    return await run_in_threadpool(_ingest_otlp_batches, signals, db, getattr(request, "cosmos_item_id", None))
 
 
 @router.get("/telemetry")

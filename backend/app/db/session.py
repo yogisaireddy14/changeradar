@@ -44,6 +44,7 @@ def get_db():
 def import_all_models() -> None:
     """Register every ORM model on Base.metadata (used by create_all and Alembic)."""
     from app.models.application import Application, ChangeRecord  # noqa: F401
+    from app.models.cosmos_telemetry import CosmosTelemetryProcessed, CosmosTelemetryCheckpoint  # noqa: F401
     from app.models.organization import Organization  # noqa: F401
     from app.models.integration import IntegrationConnection, IntegrationEvent  # noqa: F401
     from app.models.benchmark import GoldenDatasetRecord, BenchmarkRun  # noqa: F401

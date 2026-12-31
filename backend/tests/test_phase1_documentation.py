@@ -52,7 +52,7 @@ def test_alembic_migrations_build_the_full_schema(tmp_path):
     for table in Base.metadata.sorted_tables:
         assert insp.has_table(table.name), table.name
         assert {c.name for c in table.columns} <= {c["name"] for c in insp.get_columns(table.name)}, table.name
-    assert revision == "0007"
+    assert revision == "0008"
 
 
 def test_legacy_create_all_database_is_adopted_without_data_loss(tmp_path):
@@ -69,7 +69,7 @@ def test_legacy_create_all_database_is_adopted_without_data_loss(tmp_path):
         conn.execute(text("CREATE TABLE release_intelligence_runs (id VARCHAR(36) PRIMARY KEY, change_analysis_id VARCHAR(36) NOT NULL, "
                           "application_id VARCHAR(36), status VARCHAR(30) NOT NULL, specialist_results JSON NOT NULL, overall_summary TEXT NOT NULL, "
                           "recommendations JSON NOT NULL, limitations JSON NOT NULL, created_at DATETIME NOT NULL)"))
-    assert upgrade_database(engine) == "0007"
+    assert upgrade_database(engine) == "0008"
     cols = {c["name"] for c in inspect(engine).get_columns("release_intelligence_runs")}
     assert {"thread_id", "decision", "decided_by", "completed_specialists"} <= cols
     with engine.connect() as conn:
@@ -100,7 +100,7 @@ def test_task_dedupe_migration_keeps_the_latest_existing_row(tmp_path):
         latest.updated_at = latest.created_at.replace(year=older.created_at.year + 1)
         db.commit()
 
-    assert upgrade_database(engine) == "0007"
+    assert upgrade_database(engine) == "0008"
     with Session(engine) as db:
         rows = db.scalars(select(Task).where(Task.dedupe_key == "plan:repo#104:blocker:one")).all()
         assert [(row.id, row.title) for row in rows] == [("latest-task", "Latest")]
